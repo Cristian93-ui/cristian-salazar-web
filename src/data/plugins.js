@@ -1,6 +1,7 @@
 // Plugins de AVC Suite que entran en la beta (los de doblaje se quedan fuera por ahora).
 // id = nombre interno del producto (igual que en la licencia y en el cuestionario).
 import { detalles } from './detalles'
+import { guias } from './guias'
 
 export const categorias = [
   {
@@ -81,7 +82,7 @@ const capturas = import.meta.glob('../assets/plugins/*.jpg', { eager: true, impo
 const slugDe = id => id.replace('prisma', '')
 
 export const todos = categorias.flatMap(c => c.plugins.map(p => ({
-  ...p, ...detalles[p.id], slug: slugDe(p.id), categoria: c.nombre, color: c.color,
+  ...p, ...detalles[p.id], guia: guias[p.id], slug: slugDe(p.id), categoria: c.nombre, color: c.color,
   img: capturas[`../assets/plugins/${slugDe(p.id)}.jpg`] || null,
 })))
 export const porSlug = slug => todos.find(p => p.slug === slug)

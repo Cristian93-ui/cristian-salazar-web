@@ -50,7 +50,7 @@ Tu código de activación (vale para toda la suite hasta el ${t.vence}):
 ${t.clave}
 
 Cómo empezar:
-1. Descarga el instalador desde tu página e instálalo.
+1. Descarga el instalador desde tu página e instálalo. Lee primero el LÉEME que viene en la descarga: explica el aviso que sale la primera vez (la beta todavía no lleva firma) y cómo pasarlo. Pro Tools: próximamente; mientras tanto usa cualquier otro programa.
 2. Abre cualquier plugin AVC en tu DAW, toca la etiqueta de abajo a la derecha y usa «Pegar y activar».
 3. Cada semana se abre un cuestionario de 3 minutos en tu misma página.
 
@@ -65,7 +65,7 @@ Audiovisual Code`
 <p><a href="${enlace}" style="display:inline-block;background:#FF4D2E;color:#151922;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600">Abrir mi página de la beta</a></p>
 <p>Tu código de activación, válido para toda la suite hasta el <b>${esc(t.vence)}</b>:</p>
 <pre style="background:#F1F2F5;padding:14px;border-radius:10px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all">${esc(t.clave)}</pre>
-<ol><li>Descarga el instalador desde tu página e instálalo.</li><li>Abre cualquier plugin AVC, toca la etiqueta de abajo a la derecha y usa «Pegar y activar».</li><li>Cada semana se abre un cuestionario de 3 minutos en tu misma página.</li></ol>
+<ol><li>Descarga el instalador desde tu página e instálalo. Lee primero el LÉEME que viene en la descarga: explica el aviso que sale la primera vez (la beta todavía no lleva firma) y cómo pasarlo. Pro Tools: próximamente; mientras tanto usa cualquier otro programa.</li><li>Abre cualquier plugin AVC, toca la etiqueta de abajo a la derecha y usa «Pegar y activar».</li><li>Cada semana se abre un cuestionario de 3 minutos en tu misma página.</li></ol>
 <p style="color:#667089">No compartas tu código ni el instalador, por favor.</p>
 <p>Cristian Salazar<br>Audiovisual Code</p></div>`
   return enviarCorreo(env, { para: t.correo, asunto: 'Ya estás dentro de la beta de AVC Suite', texto, html, responderA: env.AVISOS_CORREO })

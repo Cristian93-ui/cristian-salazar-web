@@ -182,9 +182,15 @@ export default function BetaMia() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="panel p-6 flex flex-col gap-4">
                     <div className="text-text-primary font-semibold">1. Descarga e instala</div>
-                    <p className="text-text-muted text-sm leading-relaxed">Un solo instalador con toda la suite. En Mac, si dice que no se puede abrir: ve a Ajustes del Sistema → Privacidad y seguridad y toca «Abrir de todos modos».</p>
+                    <p className="text-text-muted text-sm leading-relaxed">Un solo instalador con toda la suite, con su LÉEME y la guía de los plugins. Como la beta todavía no lleva firma, la primera vez sale un aviso:</p>
+                    <ul className="text-text-muted text-sm leading-relaxed list-disc pl-5 flex flex-col gap-1">
+                      <li><span className="text-text-primary">Mac:</span> Ajustes del Sistema → Privacidad y seguridad → «Abrir de todos modos».</li>
+                      <li><span className="text-text-primary">Windows:</span> en «Windows protegió su PC», toca «Más información» → «Ejecutar de todas formas».</li>
+                      <li><span className="text-text-primary">Pro Tools:</span> próximamente. Mientras tanto usa cualquier otro programa.</li>
+                    </ul>
                     <a href={'/api/beta/descarga?t=' + encodeURIComponent(t)} className="btn-primary justify-center"><Download size={16} /> Descargar para Mac</a>
                     {yo.archivoWin && <a href={'/api/beta/descarga?so=win&t=' + encodeURIComponent(t)} className="btn-secondary justify-center"><Download size={16} /> Descargar para Windows</a>}
+                    <a href="/guia-plugins-avc.pdf" target="_blank" rel="noopener" className="text-sm text-text-muted hover:text-text-primary underline underline-offset-4 text-center">Guía de los plugins (PDF)</a>
                   </div>
                   <div className="panel p-6 flex flex-col gap-4">
                     <div className="text-text-primary font-semibold">2. Activa con tu código</div>

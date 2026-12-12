@@ -20,7 +20,7 @@ Tu código de activación (vale para toda la suite hasta el ${t.vence}):
 ${t.clave}
 
 Cómo empezar:
-1. Descarga el instalador desde tu página e instálalo (si macOS no lo deja abrir: Ajustes del Sistema > Privacidad y seguridad > «Abrir de todos modos»).
+1. Descarga el instalador desde tu página e instálalo. Lee primero el LÉEME que viene en la descarga (la beta todavía no lleva firma: en Mac, Ajustes del Sistema > Privacidad y seguridad > «Abrir de todos modos»; en Windows, «Más información» > «Ejecutar de todas formas»). Pro Tools: próximamente.
 2. Abre cualquier plugin AVC en tu DAW, toca la etiqueta de abajo a la derecha y usa «Pegar y activar».
 3. Cada lunes se abre un cuestionario de 3 minutos en tu misma página.
 

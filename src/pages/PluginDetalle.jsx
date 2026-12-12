@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { ArrowRight, ArrowLeft, Check } from 'lucide-react'
+import { ArrowRight, ArrowLeft, Check, Download, Lightbulb } from 'lucide-react'
 import { Reveal, Rotulo } from '../components/ui'
 import Captura from '../components/Captura'
 import TarjetaPlugin from '../components/TarjetaPlugin'
@@ -56,11 +56,46 @@ export default function PluginDetalle() {
         </div>
       </section>
 
+      {/* Guía rápida */}
+      {p.guia && (
+        <section className="border-t border-border-dim">
+          <div className="contenedor py-20 md:py-28 grid lg:grid-cols-2 gap-14">
+            <Reveal>
+              <Rotulo n="02">Guía rápida</Rotulo>
+              <ol className="mt-8 flex flex-col">
+                {p.guia.pasos.map((t, k) => (
+                  <li key={k} className="grid grid-cols-[44px_1fr] gap-3 py-4 border-t border-border-dim last:border-b">
+                    <span className="font-mono text-sm pt-0.5" style={{ color: p.color }}>{String(k + 1).padStart(2, '0')}</span>
+                    <span className="text-text-primary leading-relaxed">{t}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="flex gap-3 mt-8 p-5 rounded-xl border border-border-dim bg-surface/40">
+                <Lightbulb size={18} className="shrink-0 mt-0.5" style={{ color: p.color }} />
+                <p className="text-text-muted leading-relaxed">{p.guia.consejo}</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <Rotulo n="03">Controles principales</Rotulo>
+              <dl className="mt-8">
+                {p.guia.controles.map(([k, v]) => (
+                  <div key={k} className="grid sm:grid-cols-[170px_1fr] gap-1 sm:gap-4 py-4 border-t border-border-dim last:border-b">
+                    <dt className="font-display font-bold tracking-tight">{k}</dt>
+                    <dd className="text-text-muted leading-relaxed">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a href="/guia-plugins-avc.pdf" className="btn-ghost text-sm mt-8 inline-flex items-center gap-2"><Download size={14} /> Guía de los {total} plugins en PDF</a>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* Para qué y ficha */}
       <section className="border-y border-border-dim bg-surface/40">
         <div className="contenedor py-20 md:py-28 grid lg:grid-cols-2 gap-14">
           <Reveal>
-            <Rotulo n="02">Úsalo en</Rotulo>
+            <Rotulo n={p.guia ? '04' : '02'}>Úsalo en</Rotulo>
             <ul className="mt-8 flex flex-col">
               {p.usos.map(u => (
                 <li key={u} className="flex items-center gap-4 py-4 border-t border-border-dim last:border-b font-display font-bold text-2xl md:text-3xl tracking-tight">
@@ -70,7 +105,7 @@ export default function PluginDetalle() {
             </ul>
           </Reveal>
           <Reveal delay={0.08}>
-            <Rotulo n="03">Ficha</Rotulo>
+            <Rotulo n={p.guia ? '05' : '03'}>Ficha</Rotulo>
             <dl className="mt-8">
               {ficha.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[110px_1fr] gap-4 py-4 border-t border-border-dim last:border-b">
@@ -86,7 +121,7 @@ export default function PluginDetalle() {
       {/* Relacionados */}
       <section className="contenedor py-20 md:py-28">
         <Reveal className="flex items-end justify-between gap-4 mb-8">
-          <Rotulo n="04">Más de {p.categoria.toLowerCase()}</Rotulo>
+          <Rotulo n={p.guia ? '06' : '04'}>Más de {p.categoria.toLowerCase()}</Rotulo>
           <Link to={`/plugins/${sig.slug}`} className="btn-ghost text-sm">Siguiente: {sig.nombre} →</Link>
         </Reveal>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">

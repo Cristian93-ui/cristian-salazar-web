@@ -19,7 +19,7 @@ binding = "CORREO"
 service = "avc-correo"
 
 [vars]
-ARCHIVO_INSTALADOR = "AVC Suite Beta 0.9.0.pkg"
+ARCHIVO_INSTALADOR = "AVC Suite Beta 0.9.0.dmg"
 DIAS_BETA = "30"
 CORREO_REMITENTE = "beta@cristiansalazar.com.mx"
 AVISOS_CORREO = "cristian93salazar@gmail.com"
@@ -41,7 +41,7 @@ binding = "CORREO"
 service = "avc-correo"
 
 [env.preview.vars]
-ARCHIVO_INSTALADOR = "AVC Suite Beta 0.9.0.pkg"
+ARCHIVO_INSTALADOR = "AVC Suite Beta 0.9.0.dmg"
 DIAS_BETA = "30"
 CORREO_REMITENTE = "beta@cristiansalazar.com.mx"
 AVISOS_CORREO = "cristian93salazar@gmail.com"
