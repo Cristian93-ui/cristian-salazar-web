@@ -1,379 +1,167 @@
-import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Mic2, Code2, Radio, ExternalLink } from 'lucide-react'
-import CredentialStrip from '../components/CredentialStrip'
-import loyalImg from '../assets/screenshots/loyal-transportation.jpg'
-import manuImg  from '../assets/screenshots/manu-moreno.jpg'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Reveal, Rotulo, FormaDeOnda, FilaIndice } from '../components/ui'
+import { mundos, plataformas, proyectos } from '../data/sitio'
+import { categorias, todos, total } from '../data/plugins'
 import calmaImg from '../assets/plugins/calma.jpg'
-import eqImg    from '../assets/plugins/eq.jpg'
+import eqImg from '../assets/plugins/eq.jpg'
 import huecoImg from '../assets/plugins/hueco.jpg'
-import { categorias, total } from '../data/plugins'
 
-function useReveal() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current; if (!el) return
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { el.classList.add('revealed'); obs.unobserve(el) }
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  return ref
-}
-
-
-// ── World card data ──
-const worlds = [
-  {
-    id: 'audio',
-    slug: '/audio',
-    cls: 'audio',
-    accentColor: '#4FD8E8',
-    badgeCls: 'badge-cyan',
-    icon: <Mic2 size={28} />,
-    num: '01',
-    title: 'Audio &\nDoblaje',
-    subtitle: '13 años en la industria',
-    desc: 'Edición, mezcla, masterización, dirección de doblaje y QA de datasets de IA para voz. Créditos con artistas y marcas de primera línea.',
-    chips: ['Pro Tools', 'Doblaje', 'Mixing', 'IA Audio'],
-    stat: { value: '13+', label: 'años de experiencia' },
-  },
-  {
-    id: 'digital',
-    slug: '/digital',
-    cls: 'digital',
-    accentColor: '#9B7BFF',
-    badgeCls: 'badge',
-    icon: <Code2 size={28} />,
-    num: '02',
-    title: 'Web &\nAutomatización',
-    subtitle: 'Sitios que trabajan solos',
-    desc: 'Landing pages de alta conversión, automatizaciones n8n y flujos de IA que capturan leads y notifican en tiempo real.',
-    chips: ['React', 'Vite', 'n8n', 'Cloudflare'],
-    stat: { value: '10+', label: 'proyectos entregados' },
-  },
-  {
-    id: 'estudio',
-    slug: '/estudio',
-    cls: 'estudio',
-    accentColor: '#F59E0B',
-    badgeCls: 'badge-amber',
-    icon: <Radio size={28} />,
-    num: '03',
-    title: 'Estudio &\nPodcast',
-    subtitle: 'Producción integral',
-    desc: 'Grabación, edición de podcast, producción de contenido y marketing digital. Alianza con Freemium Studio en CDMX.',
-    chips: ['Podcast', 'Grabación', 'Mezcla', 'Marketing'],
-    stat: { value: '2K+', label: 'seguidores en Incorrecto' },
-  },
-]
-
-// ── Featured projects ──
-const projects = [
-  {
-    title: 'Loyal Transportation',
-    type: 'Landing Page',
-    accentColor: '#9B7BFF',
-    tags: ['React', 'Cloudflare', 'Dark Cinematic'],
-    desc: 'Sitio web dark cinematic para empresa de transporte ejecutivo de lujo en CDMX.',
-    url: 'https://loyal-transportation.com',
-    screenshot: loyalImg,
-  },
-  {
-    title: 'Manu Moreno',
-    type: 'Plataforma educativa',
-    accentColor: '#4FD8E8',
-    tags: ['React', 'Vite', 'Latin Grammy'],
-    desc: 'Plataforma de cursos del compositor y ganador del Latin Grammy Manu Moreno.',
-    url: 'https://manumoreno.mx',
-    screenshot: manuImg,
-  },
-  {
-    title: 'Incorrecto Podcast',
-    type: 'Producción de audio',
-    accentColor: '#F59E0B',
-    tags: ['Pro Tools', 'Edición', 'Diseño sonoro'],
-    desc: 'Producción mensual de audio y miniaturas para Incorrecto con Cristina Hernández.',
-    url: null,
-    screenshot: null,
-  },
-]
-
-function WorldCard({ w }) {
-  return (
-    <Link to={w.slug} className={`world-card ${w.cls} p-8 flex flex-col gap-6 group`}>
-      <div className="flex items-start justify-between">
-        <div
-          className={`badge ${w.badgeCls} text-xs`}
-          style={{ color: w.accentColor, background: `${w.accentColor}18` }}
-        >
-          <span className="w-1.5 h-1.5 rounded-full animate-pulse-dot" style={{ background: w.accentColor }} />
-          {w.num}
-        </div>
-        <span style={{ color: w.accentColor, opacity: 0.7, transition: 'opacity 0.3s' }} className="group-hover:opacity-100">
-          <ArrowRight size={18} />
-        </span>
-      </div>
-
-      <div>
-        <div style={{ color: w.accentColor }} className="mb-3">{w.icon}</div>
-        <h2
-          className="font-display text-white leading-none mb-3"
-          style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(36px,4vw,52px)', lineHeight: 0.95, whiteSpace: 'pre-line' }}
-        >
-          {w.title}
-        </h2>
-        <p className="text-text-muted text-sm font-mono" style={{ color: w.accentColor + 'CC' }}>
-          {w.subtitle}
-        </p>
-      </div>
-
-      <p className="text-text-muted text-sm leading-relaxed flex-1">{w.desc}</p>
-
-      <div className="flex flex-wrap gap-2">
-        {w.chips.map(c => (
-          <span key={c} className="badge-muted badge text-xs">{c}</span>
-        ))}
-      </div>
-
-      <div
-        className="pt-4 border-t flex items-center justify-between"
-        style={{ borderColor: `${w.accentColor}22` }}
-      >
-        <div>
-          <div className="font-mono font-bold text-2xl" style={{ color: w.accentColor }}>{w.stat.value}</div>
-          <div className="text-text-faint text-xs mt-0.5">{w.stat.label}</div>
-        </div>
-        <span
-          className="text-xs font-medium flex items-center gap-1.5 transition-all group-hover:gap-2.5"
-          style={{ color: w.accentColor }}
-        >
-          Ver más <ArrowRight size={14} />
-        </span>
-      </div>
-    </Link>
-  )
-}
-
-function ProjectCard({ p }) {
-  const accent = p.accentColor
-  return (
-    <div className="glass-card p-6 flex flex-col gap-4">
-      {/* Header */}
-      <div className="flex items-start justify-between">
-        <div>
-          <span className="badge text-xs" style={{ color: accent, background: accent + '18' }}>
-            {p.type}
-          </span>
-        </div>
-        {p.url && (
-          <a href={p.url} target="_blank" rel="noreferrer"
-            className="text-text-faint hover:text-text-primary transition-colors p-1">
-            <ExternalLink size={14} />
-          </a>
-        )}
-      </div>
-
-      {/* Visual */}
-      <div className="h-36 rounded-xl overflow-hidden"
-        style={{ border: `0.5px solid ${accent}20` }}>
-        {p.screenshot ? (
-          <img src={p.screenshot} alt={p.title} className="w-full h-full object-cover object-top" style={{ filter: 'brightness(0.8)' }} />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center"
-            style={{ background: `linear-gradient(135deg, ${accent}0D, rgba(7,9,14,0.9))` }}>
-            <span className="font-mono text-xs" style={{ color: accent + '60' }}>{p.title}</span>
-          </div>
-        )}
-      </div>
-
-      <div>
-        <h3 className="text-text-primary font-semibold text-lg">{p.title}</h3>
-        <p className="text-text-muted text-sm mt-1 leading-relaxed">{p.desc}</p>
-      </div>
-
-      <div className="flex flex-wrap gap-2 mt-auto">
-        {p.tags.map(t => (
-          <span key={t} className="badge-muted badge text-xs">{t}</span>
-        ))}
-      </div>
-    </div>
-  )
-}
+const regla = ['00:00', '00:15', '00:30', '00:45', '01:00', '01:15', '01:30']
 
 export default function Home() {
+  const destacados = proyectos.filter(p => p.img)
   return (
-    <main className="pt-[68px]">
-      {/* ── HERO ── */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
-          <div>
-            <div className="badge animate-fade-up mb-6">
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse-dot" style={{ background: '#6EE7A0' }} />
-              Beta abierta · AVC Suite
-            </div>
-            <h1
-              className="text-white animate-fade-up-d1"
-              style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(54px, 7.4vw, 104px)', lineHeight: 0.9 }}
-            >
-              Ingeniero de audio.<br />
-              <span style={{ color: '#4FD8E8' }}>Hago las herramientas</span><br />
-              que uso.
-            </h1>
-            <p className="text-text-muted text-lg leading-relaxed max-w-xl mt-6 animate-fade-up-d2">
-              13 años en edición, mezcla, doblaje y post. Ahora, con <span className="text-text-primary font-medium">Audiovisual Code</span>,
-              lanzamos una suite de plugins de audio pensada desde la cabina: nombres claros, sonido honesto.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-9 animate-fade-up-d3">
-              <Link to="/beta" className="btn-primary">
-                Probar la beta gratis 30 días <ArrowRight size={16} />
-              </Link>
-              <Link to="/plugins" className="btn-secondary">Ver los {total} plugins</Link>
-            </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 font-mono text-xs text-text-muted animate-fade-up-d3">
-              <span>13+ años en audio</span><span>·</span><span>Pro Tools Certified</span><span>·</span><span>Doblaje y post</span><span>·</span><span>CDMX</span>
-            </div>
-          </div>
+    <main>
+      {/* ── PORTADA ── */}
+      <section className="relative pt-32 md:pt-40 overflow-hidden">
+        <div className="contenedor">
+          <Reveal className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 rotulo"><span className="punto-rec animate-blink" /><span className="text-text-primary">Rec</span><span>Ingeniero de audio · CDMX</span></div>
+            <div className="rotulo hidden sm:block">13 años · Pro Tools Certified · Doblaje y post</div>
+          </Reveal>
 
-          {/* Plugins reales, en capas */}
-          <div className="relative h-[340px] sm:h-[420px] lg:h-[480px] animate-fade-up-d2">
-            <img src={eqImg} alt="AVC EQ" className="absolute right-0 top-0 w-[78%] rounded-xl"
-              style={{ border: '1px solid #26303F', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', transform: 'rotate(2deg)' }} />
-            <img src={calmaImg} alt="AVC Reducción de ruido" className="absolute left-0 bottom-0 w-[80%] rounded-xl"
-              style={{ border: '1px solid #26303F', boxShadow: '0 30px 80px rgba(0,0,0,0.7)', transform: 'rotate(-1.5deg)' }} />
+          <div className="grid lg:grid-cols-[1fr_auto] items-end gap-8 mt-10 md:mt-14">
+            <Reveal delay={0.05}>
+              <h1 className="titulo-xl">Cristian<br />Salazar</h1>
+            </Reveal>
+            <Reveal delay={0.15} className="lg:pb-4">
+              <p className="serif text-[clamp(28px,3.2vw,46px)] leading-[1.02] text-text-muted max-w-[13ch]">
+                Hago el sonido <span className="text-text-primary">y las herramientas</span> para hacerlo.
+              </p>
+            </Reveal>
           </div>
+        </div>
+
+        <Reveal delay={0.2} className="mt-12 md:mt-16">
+          <FormaDeOnda alto={150} />
+          <div className="contenedor flex justify-between mt-3 font-mono text-[10px] text-text-faint">
+            {regla.map((t, i) => <span key={t} className={i % 2 ? 'hidden sm:inline' : ''}>{t}</span>)}
+          </div>
+        </Reveal>
+
+        <div className="contenedor grid md:grid-cols-[1fr_1fr] gap-10 mt-14 md:mt-20 pb-24 md:pb-32">
+          <Reveal>
+            <p className="text-xl md:text-2xl leading-snug text-text-primary max-w-xl" style={{ letterSpacing: '-0.015em' }}>
+              Llevo 13 años editando, mezclando y dirigiendo doblaje para las grandes plataformas.
+              Ahora, con <span className="text-rec">Audiovisual Code</span>, hago los plugins que me hacían falta.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="flex flex-wrap gap-3 md:justify-end md:items-end">
+            <Link to="/beta" className="btn-rec">Probar AVC Suite gratis <ArrowRight size={16} /></Link>
+            <Link to="/audio" className="btn-secondary">Trabajar conmigo</Link>
+          </Reveal>
         </div>
       </section>
 
-      {/* ── DIVIDER ── */}
-      <div className="divider mx-6" />
-
-      {/* ── TRES MUNDOS ── */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="mb-12">
-          <p className="section-label mb-3">Lo que hago</p>
-          <h2
-            className="text-white"
-            style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(36px,5vw,60px)', lineHeight: 1 }}
-          >
-            Tres mundos,{' '}
-            <span className="text-grad">un mismo estándar</span>
-          </h2>
-          <p className="text-text-muted mt-4 max-w-lg text-sm leading-relaxed">
-            No hago "un poco de todo" — tengo expertise real en cada área, con proyectos y clientes que lo respaldan.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-4">
-          {worlds.map(w => <WorldCard key={w.id} w={w} />)}
-        </div>
+      {/* ── ÍNDICE ── */}
+      <section className="contenedor pb-28 md:pb-40">
+        <Reveal className="flex items-end justify-between mb-8">
+          <Rotulo n="Índice">Lo que hago</Rotulo>
+        </Reveal>
+        <Reveal>{mundos.map(m => <FilaIndice key={m.n} {...m} to={m.ruta} />)}</Reveal>
       </section>
 
       {/* ── AVC SUITE ── */}
-      <section style={{ borderTop: '1px solid #1E2730' }}>
-        <div className="max-w-7xl mx-auto px-6 py-24">
-          <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start">
-            <div>
-              <p className="section-label mb-3">Audiovisual Code · AVC Suite</p>
-              <h2 className="text-white" style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(40px,5vw,64px)', lineHeight: 0.95 }}>
-                {total} plugins.<br /><span style={{ color: '#4FD8E8' }}>Cada nombre dice lo que hace.</span>
-              </h2>
-              <p className="text-text-muted mt-5 max-w-md leading-relaxed">
-                Reducción de ruido, EQ, compresores, reverbs, loudness y más. AU y VST3 para Mac (Apple Silicon e Intel);
-                Pro Tools llega cuando tengamos la firma de Avid.
-              </p>
-              <div className="flex flex-wrap gap-3 mt-8">
-                <Link to="/beta" className="btn-primary">Quiero probarlos <ArrowRight size={16} /></Link>
-                <Link to="/plugins" className="btn-ghost">Ver la lista completa</Link>
-              </div>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {categorias.map(c => (
-                <Link to="/plugins" key={c.nombre} className="panel p-5 hover:border-[#3A4656] transition-colors">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm font-semibold" style={{ color: c.color }}>{c.nombre}</span>
-                    <span className="font-mono text-xs text-text-muted">{c.plugins.length}</span>
-                  </div>
-                  <p className="text-text-muted text-sm leading-relaxed">{c.plugins.slice(0, 4).map(p => p.nombre).join(' · ')}{c.plugins.length > 4 ? '…' : ''}</p>
-                </Link>
-              ))}
-              <img src={huecoImg} alt="AVC Ducking" className="rounded-xl sm:col-span-2" style={{ border: '1px solid #26303F' }} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CREDENTIAL STRIP ── */}
-      <div style={{ borderTop: '0.5px solid #1E2730', borderBottom: '0.5px solid #1E2730' }}>
-        <CredentialStrip />
-      </div>
-
-      {/* ── PROYECTOS DESTACADOS ── */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="flex items-end justify-between mb-12">
+      <section className="relative border-y border-border-dim overflow-hidden" style={{ background: 'linear-gradient(180deg,#0E1014 0%,#0C0C0D 100%)' }}>
+        <div className="absolute -top-40 right-0 w-[700px] h-[700px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(79,216,232,0.08), transparent 65%)' }} />
+        <div className="contenedor relative py-24 md:py-36 grid lg:grid-cols-[0.9fr_1.1fr] gap-16 items-center">
           <div>
-            <p className="section-label mb-3">Portfolio</p>
-            <h2
-              className="text-white"
-              style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1 }}
-            >
-              Trabajo <span className="text-grad-cyan">real</span>,<br />resultados reales
-            </h2>
+            <Reveal><Rotulo n="AVC">Audiovisual Code</Rotulo></Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="titulo-l mt-6">{total} plugins.<br /><span className="serif text-cyan-accent font-normal">Cada nombre dice</span><br />lo que hace.</h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-text-muted text-lg leading-relaxed mt-8 max-w-md">
+                Reducción de ruido, EQ, compresores, reverbs, loudness y más, con la misma interfaz en todos.
+                AU y VST3 para Mac. Pro Tools llega en cuanto tengamos la firma de Avid.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15} className="mt-10 flex flex-col">
+              {categorias.map(c => (
+                <div key={c.nombre} className="grid grid-cols-[1fr_auto] md:grid-cols-[180px_1fr_auto] items-center gap-4 py-3 border-t border-border-dim last:border-b">
+                  <span className="text-sm text-text-primary">{c.nombre}</span>
+                  <span className="hidden md:block h-[3px] rounded-full bg-border-dim overflow-hidden">
+                    <span className="block h-full rounded-full" style={{ width: `${(c.plugins.length / 11) * 100}%`, background: c.color }} />
+                  </span>
+                  <span className="font-mono text-xs text-text-muted">{String(c.plugins.length).padStart(2, '0')}</span>
+                </div>
+              ))}
+            </Reveal>
+            <Reveal delay={0.2} className="flex flex-wrap gap-3 mt-10">
+              <Link to="/beta" className="btn-primary">Quiero la beta de 30 días <ArrowRight size={16} /></Link>
+              <Link to="/plugins" className="btn-ghost">Ver los {total} →</Link>
+            </Reveal>
           </div>
-          <Link to="/proyectos" className="btn-ghost hidden sm:flex">
-            Ver todos <ArrowRight size={14} />
-          </Link>
+
+          <Reveal delay={0.1} className="relative h-[340px] sm:h-[460px] lg:h-[560px]">
+            <img src={eqImg} alt="AVC EQ" loading="lazy" className="marco-captura absolute top-0 right-0 w-[78%]" />
+            <img src={huecoImg} alt="AVC Ducking" loading="lazy" className="marco-captura absolute bottom-0 right-[8%] w-[62%] hidden sm:block" />
+            <img src={calmaImg} alt="AVC Reducción de ruido" loading="lazy" className="marco-captura absolute top-[22%] left-0 w-[70%]" />
+          </Reveal>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4">
-          {projects.map(p => <ProjectCard key={p.title} p={p} />)}
-        </div>
-
-        <div className="mt-6 sm:hidden">
-          <Link to="/proyectos" className="btn-ghost w-full justify-center">
-            Ver todos los proyectos <ArrowRight size={14} />
-          </Link>
+        <div className="border-t border-border-dim py-6 overflow-hidden" aria-hidden>
+          <div className="flex animate-marquee w-max">
+            {[0, 1].map(k => (
+              <div key={k} className="flex shrink-0">
+                {todos.map(p => (
+                  <span key={p.id + k} className="font-display font-bold text-3xl md:text-4xl tracking-tight px-6 text-transparent" style={{ WebkitTextStroke: '1px #3A3936' }}>
+                    AVC {p.nombre}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── CTA FINAL ── */}
-      <section
-        className="relative overflow-hidden"
-        style={{ borderTop: '0.5px solid #1E2730' }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 60% 80% at 50% 100%, rgba(155,123,255,0.08) 0%, transparent 70%)' }}
-        />
-        <div className="relative max-w-7xl mx-auto px-6 py-28 text-center">
-          <p className="section-label mb-6">¿Tienes un proyecto?</p>
-          <h2
-            className="text-white mb-6"
-            style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(40px,7vw,88px)', lineHeight: 0.95 }}
-          >
-            Trabajemos <span className="text-grad">juntos</span>
-          </h2>
-          <p className="text-text-muted text-lg max-w-md mx-auto mb-10 leading-relaxed">
-            Sin agencias, sin intermediarios. Hablo directo y entrego en tiempo.
+      {/* ── CRÉDITOS ── */}
+      <section className="contenedor py-28 md:py-40">
+        <Reveal><Rotulo n="Créditos">He trabajado en proyectos para</Rotulo></Reveal>
+        <Reveal delay={0.05}>
+          <p className="font-display font-bold titulo-m mt-10 leading-[1.05]">
+            {plataformas.map((p, i) => (
+              <span key={p}>
+                <span className="hover:text-rec transition-colors">{p}</span>
+                {i < plataformas.length - 1 && <span className="text-text-faint font-normal"> / </span>}
+              </span>
+            ))}
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="https://wa.me/5215500000000"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary text-lg px-8 py-4"
-            >
-              Escríbeme por WhatsApp <ArrowRight size={18} />
-            </a>
-            <Link to="/contacto" className="btn-secondary text-lg px-8 py-4">
-              Formulario de contacto
-            </Link>
-          </div>
-          <p className="text-text-faint text-sm mt-6 font-mono">
-            Respondo en menos de 24 horas · CDMX · 100% remoto
-          </p>
+        </Reveal>
+        <div className="grid grid-cols-2 md:grid-cols-4 mt-16 border-t border-border-dim">
+          {[['13+', 'años en doblaje y post'], ['500+', 'proyectos de doblaje'], [String(total), 'plugins propios'], ['24 h', 'para responderte']].map(([v, l], i) => (
+            <Reveal key={l} delay={i * 0.05} className={`pt-8 pb-2 border-border-dim ${i % 2 ? 'pl-6 border-l' : ''} ${i === 2 ? 'md:pl-6 md:border-l' : ''}`}>
+              <div className="font-display font-bold text-5xl md:text-6xl tracking-tight">{v}</div>
+              <div className="text-sm text-text-muted mt-2">{l}</div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ── PROYECTOS ── */}
+      <section className="contenedor pb-24 md:pb-32">
+        <Reveal className="flex items-end justify-between gap-6 mb-10">
+          <Rotulo n="Trabajo">Proyectos seleccionados</Rotulo>
+          <Link to="/proyectos" className="btn-ghost text-sm">Ver todos →</Link>
+        </Reveal>
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+          {destacados.map((p, i) => (
+            <Reveal key={p.titulo} delay={i * 0.08}>
+              <a href={p.url} target="_blank" rel="noreferrer" className="group block">
+                <div className="overflow-hidden rounded-2xl border border-border-dim aspect-[16/10]">
+                  <img src={p.img} alt={p.titulo} loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <div className="flex items-start justify-between gap-4 mt-5">
+                  <div>
+                    <h3 className="titulo-s">{p.titulo}</h3>
+                    <p className="text-text-muted text-sm mt-1.5">{p.tipo} · {p.anio}</p>
+                  </div>
+                  <ArrowUpRight className="text-text-muted group-hover:text-rec transition-colors shrink-0 mt-1" size={24} strokeWidth={1.5} />
+                </div>
+              </a>
+            </Reveal>
+          ))}
         </div>
       </section>
     </main>

@@ -1,80 +1,43 @@
 import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
+import { WHATSAPP, WHATSAPP_VISIBLE } from '../data/sitio'
+
+const columnas = [
+  ['Trabajo', [['/audio', 'Audio y doblaje'], ['/digital', 'Web e IA'], ['/estudio', 'Estudio y podcast'], ['/proyectos', 'Proyectos']]],
+  ['Audiovisual Code', [['/plugins', 'AVC Suite'], ['/beta', 'Beta gratis 30 días']]],
+]
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop: '0.5px solid #1E2730', background: '#05070B' }}>
-      <div className="max-w-7xl mx-auto px-6 py-14">
-        <div className="grid md:grid-cols-3 gap-10">
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold font-mono"
-                style={{ background: 'rgba(79,216,232,0.1)', border: '1px solid rgba(79,216,232,0.35)', color: '#4FD8E8' }}
-              >
-                CS
-              </div>
-              <span className="font-mono text-sm text-text-muted">
-                Cristian Salazar
-              </span>
-            </div>
-            <p className="text-text-muted text-sm leading-relaxed max-w-xs">
-              Ingeniero de audio y fundador de Audiovisual Code.
-            </p>
-            <p className="text-text-faint text-xs mt-4 font-mono">CDMX · 100% remoto</p>
-          </div>
+    <footer className="border-t border-border-dim mt-10">
+      <div className="contenedor pt-20 md:pt-28 pb-10">
+        <p className="rotulo">¿Tienes un proyecto?</p>
+        <a href={WHATSAPP} target="_blank" rel="noreferrer" className="group inline-flex items-end gap-4 mt-4">
+          <span className="font-display font-bold titulo-xl group-hover:text-rec transition-colors">Hablemos</span>
+          <ArrowUpRight className="mb-3 md:mb-8 text-text-muted group-hover:text-rec transition-all group-hover:-translate-y-1 group-hover:translate-x-1" size={56} strokeWidth={1.25} />
+        </a>
 
-          {/* Links */}
-          <div>
-            <p className="section-label mb-4">Servicios</p>
-            <div className="flex flex-col gap-2">
-              {[
-                { to: '/plugins', label: 'Plugins AVC' },
-                { to: '/beta',    label: 'Beta gratis 30 días' },
-                { to: '/audio',   label: 'Audio & Doblaje' },
-                { to: '/digital', label: 'Web & Automatización' },
-                { to: '/estudio', label: 'Estudio & Podcast' },
-                { to: '/proyectos', label: 'Proyectos' },
-              ].map(l => (
-                <Link key={l.to} to={l.to} className="text-text-muted text-sm hover:text-text-primary transition-colors">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mt-20 pt-10 border-t border-border-dim">
+          <div className="col-span-2">
+            <div className="flex items-center gap-3"><span className="punto-rec" /><span className="font-display font-bold text-xl tracking-tight">Cristian Salazar</span></div>
+            <p className="text-text-muted text-sm leading-relaxed mt-4 max-w-sm">Ingeniero de audio en CDMX. Fundador de Audiovisual Code, junto con Memo y Agus.</p>
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 mt-6 text-sm text-text-primary hover:text-rec transition-colors">
+              WhatsApp {WHATSAPP_VISIBLE} <ArrowUpRight size={14} />
+            </a>
           </div>
-
-          {/* Contacto */}
-          <div>
-            <p className="section-label mb-4">Contacto</p>
-            <div className="flex flex-col gap-3">
-              <a
-                href="https://wa.me/5215500000000"
-                target="_blank"
-                rel="noreferrer"
-                className="text-text-muted text-sm hover:text-text-primary transition-colors flex items-center gap-2"
-              >
-                <span style={{ color: '#4FD8E8' }}>↗</span> WhatsApp
-              </a>
-              <a
-                href="mailto:hola@cristiansalazar.com.mx"
-                className="text-text-muted text-sm hover:text-text-primary transition-colors flex items-center gap-2"
-              >
-                <span style={{ color: '#4FD8E8' }}>↗</span> hola@cristiansalazar.com.mx
-              </a>
+          {columnas.map(([titulo, items]) => (
+            <div key={titulo}>
+              <p className="rotulo mb-5">{titulo}</p>
+              <ul className="flex flex-col gap-3">
+                {items.map(([to, label]) => <li key={to}><Link to={to} className="text-sm text-text-muted hover:text-text-primary transition-colors">{label}</Link></li>)}
+              </ul>
             </div>
-          </div>
+          ))}
         </div>
 
-        <div className="divider mt-12 mb-6" />
-
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-text-faint text-xs font-mono">
-            © {new Date().getFullYear()} Cristian Salazar — Todos los derechos reservados
-          </p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacidad" className="text-text-faint text-xs hover:text-text-muted transition-colors">Privacidad</Link>
-            <Link to="/terminos"   className="text-text-faint text-xs hover:text-text-muted transition-colors">Términos</Link>
-          </div>
+        <div className="flex flex-wrap justify-between gap-4 mt-16 font-mono text-[11px] text-text-faint">
+          <span>© {new Date().getFullYear()} Cristian Salazar · Audiovisual Code</span>
+          <span>CDMX · 19.43° N, 99.13° O</span>
         </div>
       </div>
     </footer>

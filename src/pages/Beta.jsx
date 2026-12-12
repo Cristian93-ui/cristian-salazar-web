@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { total } from '../data/plugins'
 
-const display = { fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif" }
+const display = { fontFamily: "'Bricolage Grotesque', sans-serif", letterSpacing: '-0.04em' }
 const DAWS = ['Logic Pro', 'REAPER', 'Ableton Live', 'Cubase / Nuendo', 'Studio One', 'Pro Tools', 'FL Studio', 'Otro']
 const DEDICA = ['Mezcla de música', 'Master', 'Producción musical', 'Post de cine y series', 'Doblaje', 'Podcast', 'Audio en vivo', 'Contenido / YouTube']
 
@@ -37,12 +37,12 @@ export default function Beta() {
   }
 
   return (
-    <main className="pt-[68px]">
+    <main className="pt-24 md:pt-28">
       <section className="max-w-7xl mx-auto px-6 pt-16 pb-24 grid lg:grid-cols-[1fr_1.1fr] gap-14">
         <div>
-          <p className="section-label mb-3">Beta cerrada · Audiovisual Code</p>
+          <p className="section-label mb-5">Beta cerrada · Audiovisual Code</p>
           <h1 className="text-white" style={{ ...display, fontSize: 'clamp(46px,6vw,80px)', lineHeight: 0.92 }}>
-            Prueba AVC Suite<br /><span style={{ color: '#4FD8E8' }}>gratis 30 días</span>
+            Prueba AVC Suite<br /><span className="serif" style={{ color: '#FF4D2E', letterSpacing: '-0.01em' }}>gratis 30 días</span>
           </h1>
           <p className="text-text-muted text-lg leading-relaxed mt-5 max-w-lg">
             Buscamos ingenieros, productores y editores que usen los {total} plugins en trabajo real y nos digan la verdad.
@@ -51,7 +51,7 @@ export default function Beta() {
           <ol className="mt-10 flex flex-col gap-5">
             {pasos.map(([t, x], i) => (
               <li key={t} className="flex gap-4">
-                <span className="font-mono text-sm w-8 h-8 shrink-0 rounded-full flex items-center justify-center" style={{ border: '1px solid #26303F', color: '#4FD8E8' }}>{i + 1}</span>
+                <span className="font-mono text-sm w-8 h-8 shrink-0 rounded-full flex items-center justify-center" style={{ border: '1px solid #2B2B30', color: '#FF4D2E' }}>{i + 1}</span>
                 <div><div className="text-text-primary font-semibold">{t}</div><div className="text-text-muted text-sm mt-0.5">{x}</div></div>
               </li>
             ))}
@@ -91,7 +91,7 @@ export default function Beta() {
                 <div className="flex flex-wrap gap-2">
                   {DEDICA.map(x => (
                     <button type="button" key={x} onClick={() => alterna(x)} className="text-sm px-3 py-1.5 rounded-full transition-colors"
-                      style={d.dedica.includes(x) ? { background: 'rgba(79,216,232,0.12)', color: '#4FD8E8', border: '1px solid rgba(79,216,232,0.4)' } : { color: '#8693A1', border: '1px solid #26303F' }}>
+                      style={d.dedica.includes(x) ? { background: 'rgba(238,235,229,0.1)', color: '#EEEBE5', border: '1px solid rgba(238,235,229,0.5)' } : { color: '#8E8B85', border: '1px solid #2B2B30' }}>
                       {x}
                     </button>
                   ))}

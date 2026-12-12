@@ -1,289 +1,74 @@
-import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Mic2, Headphones, Wand2, Cpu, CheckCircle2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { Reveal, Rotulo, CabeceraPagina, FormaDeOnda } from '../components/ui'
+import { plataformas, whatsapp } from '../data/sitio'
 
-function useReveal() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { el.classList.add('revealed'); obs.unobserve(el) }
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  return ref
-}
-
-// Waveform CSS pura
-function Waveform({ bars = 28, color = '#4FD8E8' }) {
-  return (
-    <div className="flex items-center gap-[3px]" aria-hidden style={{ height: 56 }}>
-      {Array.from({ length: bars }).map((_, i) => (
-        <span key={i} className="block rounded-full" style={{
-          width: 3, background: color,
-          opacity: 0.3 + (Math.sin(i * 0.55) * 0.5 + 0.5) * 0.6,
-          animation: `waveBar ${0.9 + (i % 5) * 0.15}s ${(i % 6) * 0.1}s ease-in-out infinite`,
-          height: `${14 + Math.sin(i * 0.65) * 18 + (i % 3) * 5}px`,
-        }} />
-      ))}
-    </div>
-  )
-}
-
-// Stat animada
-function StatCard({ value, label, delay }) {
-  const ref = useReveal()
-  return (
-    <div ref={ref} className={`reveal text-center ${delay ?? ''}`}>
-      <div className="text-grad-cyan font-mono mb-1"
-        style={{ fontFamily: "'Barlow Condensed',Impact,sans-serif", fontSize: 'clamp(44px,6vw,80px)', lineHeight: 1 }}>
-        {value}
-      </div>
-      <div className="text-text-muted text-xs uppercase tracking-widest font-mono">{label}</div>
-    </div>
-  )
-}
-
-// Service card con su propio ref
-function ServiceCard({ s, delay }) {
-  const ref = useReveal()
-  return (
-    <div ref={ref} className={`reveal glass-card p-8 ${delay ?? ''}`}>
-      <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6"
-        style={{ background: 'rgba(79,216,232,0.1)', color: '#4FD8E8' }}>
-        {s.icon}
-      </div>
-      <h3 className="text-text-primary font-semibold text-xl mb-3">{s.title}</h3>
-      <p className="text-text-muted text-sm leading-relaxed mb-5">{s.desc}</p>
-      <div className="flex flex-wrap gap-2">
-        {s.tags.map(t => (
-          <span key={t} className="badge text-xs" style={{ background: 'rgba(79,216,232,0.08)', color: '#4FD8E8' }}>{t}</span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// Timeline item con su propio ref
-function TimelineItem({ t, i }) {
-  const ref = useReveal()
-  return (
-    <div ref={ref} className="reveal relative mb-10 last:mb-0" style={{ transitionDelay: `${i * 0.08}s` }}>
-      <div className="absolute -left-[29px] w-4 h-4 rounded-full border-2 flex items-center justify-center"
-        style={{ borderColor: '#4FD8E8', background: '#07090E', top: 6 }}>
-        <span className="w-2 h-2 rounded-full" style={{ background: '#4FD8E8' }} />
-      </div>
-      <div className="glass-card p-6">
-        <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="font-mono text-sm font-bold" style={{ color: '#4FD8E8' }}>{t.year}</span>
-          <span className="text-text-faint">·</span>
-          <h3 className="text-text-primary font-semibold">{t.title}</h3>
-        </div>
-        <p className="text-text-muted text-sm leading-relaxed">{t.desc}</p>
-      </div>
-    </div>
-  )
-}
-
-// Network logo card
-function NetworkCard({ name, label, i }) {
-  const ref = useReveal()
-  return (
-    <div ref={ref} className="reveal flex flex-col items-center gap-2 group"
-      style={{ transitionDelay: `${i * 0.05}s` }}>
-      <div className="w-full aspect-video rounded-xl flex items-center justify-center transition-all duration-300"
-        style={{ background: 'rgba(255,255,255,0.03)', border: '0.5px solid #1E2730' }}
-        onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(79,216,232,0.3)'; e.currentTarget.style.background = 'rgba(79,216,232,0.04)' }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E2730'; e.currentTarget.style.background = 'rgba(255,255,255,0.03)' }}
-      >
-        <span className="font-mono font-bold text-text-faint group-hover:text-text-muted transition-colors text-center leading-tight px-1"
-          style={{ fontSize: 'clamp(9px, 1.4vw, 14px)', letterSpacing: '0.05em' }}>
-          {name}
-        </span>
-      </div>
-      <span className="text-text-faint text-xs font-mono">{label}</span>
-    </div>
-  )
-}
-
-const networks = [
-  { name: 'NETFLIX', label: 'Netflix' },
-  { name: 'DISNEY+', label: 'Disney+' },
-  { name: 'HBO', label: 'HBO' },
-  { name: 'AMAZON\nPRIME', label: 'Amazon Prime' },
-  { name: 'NAT GEO', label: 'National Geographic' },
-  { name: 'FOX', label: 'Fox' },
-  { name: 'NBC', label: 'NBC' },
-  { name: 'BBC', label: 'BBC' },
+const servicios = [
+  { t: 'Edición y mezcla', d: 'Limpieza, edición precisa y mezcla para podcast, voz en off, música y doblaje. Entregas listas para broadcast y plataformas.', tags: ['Pro Tools', 'Podcast', 'Voz en off'] },
+  { t: 'Master', d: 'Loudness por plataforma (Spotify, Apple Music, YouTube, broadcast), dither y entregables finales con su informe de medición.', tags: ['LUFS', 'Streaming', 'Broadcast'] },
+  { t: 'Dirección de doblaje', d: 'Dirección de actores, sincronía labial, control de calidad y entrega de elementos al estándar de las grandes plataformas.', tags: ['ADR', 'Sincronía', 'QC'] },
+  { t: 'QA de datos de voz para IA', d: 'Validación y curación de grabaciones para modelos de voz: texto a voz, clonación y asistentes conversacionales.', tags: ['TTS', 'Datasets'] },
 ]
 
-const services = [
-  { icon: <Headphones size={24} />, title: 'Edición y Mezcla', desc: 'Edición precisa, limpieza de ruido, mezcla profesional. Podcast, voiceover, música y doblaje. Entrega broadcast-ready.', tags: ['Pro Tools', 'iZotope', 'Podcast', 'Voiceover'] },
-  { icon: <Wand2 size={24} />,     title: 'Masterización',    desc: 'Para plataformas digitales y broadcast. Normalización LUFS, dithering y entrega final lista para Spotify, Apple Music y YouTube.', tags: ['Mastering', 'LUFS', 'Streaming', 'Broadcast'] },
-  { icon: <Mic2 size={24} />,      title: 'Dirección de Doblaje', desc: '13 años dirigiendo actores de voz. Supervisión de lip sync, control de calidad, entrega de elementos doblados al estándar de las grandes plataformas.', tags: ['ADR', 'Lip Sync', 'QC', 'Dirección'] },
-  { icon: <Cpu size={24} />,       title: 'QA Datasets de IA', desc: 'Validación y curación de datasets de voz para entrenar modelos de síntesis. TTS, voice cloning y IA conversacional.', tags: ['IA', 'TTS', 'Dataset', 'Voice AI'] },
-]
-
-const timeline = [
-  { year: '2011', title: 'Inicio en la industria', desc: 'Primeros pasos como editor de audio y operador de grabación en estudios de CDMX.' },
-  { year: '2015', title: 'Technical Manager', desc: 'Gestión técnica completa de proyectos de doblaje para Netflix, Amazon y Disney en estudio de primer nivel.' },
-  { year: '2019', title: 'Pro Tools Certified', desc: 'Certificación oficial Avid Pro Tools — la suite estándar de la industria de audio y post-producción.' },
-  { year: '2022', title: 'QA de Datasets IA', desc: 'Curación y validación de datasets de voz para modelos de síntesis y sistemas TTS.' },
-  { year: '2024', title: 'Manu Moreno · Latin Grammy', desc: 'Producción y desarrollo digital para el compositor y ganador del Latin Grammy Manu Moreno.' },
+const trayectoria = [
+  ['2011', 'Inicio en la industria', 'Editor de audio y operador de grabación en estudios de doblaje de CDMX.'],
+  ['2015', 'Gerente técnico', 'Gestión técnica de proyectos de doblaje para Netflix, Amazon y Disney.'],
+  ['2019', 'Pro Tools Certified', 'Certificación oficial de Avid Pro Tools.'],
+  ['2022', 'QA de datos de voz', 'Curación y validación de datasets para modelos de síntesis de voz.'],
+  ['2024', 'Manu Moreno', 'Producción y plataforma digital para el ganador del Latin Grammy.'],
+  ['2026', 'Audiovisual Code', 'Lanzamos AVC Suite: 41 plugins de audio hechos desde la cabina.'],
 ]
 
 export default function AudioPage() {
-  const heroRef  = useReveal()
-  const statsRef = useReveal()
-  const netRef   = useReveal()
-  const servRef  = useReveal()
-  const tlRef    = useReveal()
-  const ctaRef   = useReveal()
-
   return (
-    <main className="pt-[68px] overflow-x-hidden">
+    <main>
+      <CabeceraPagina n="01" rotulo="Audio y doblaje" titulo={<>La voz detrás de las <span className="serif font-normal text-rec">grandes</span> plataformas.</>}
+        bajada="13 años en estudios de primer nivel. Edición, mezcla, master y dirección de doblaje desde CDMX, para cualquier parte del mundo.">
+        <a href={whatsapp('Hola Cristian, quiero cotizar un proyecto de audio.')} target="_blank" rel="noreferrer" className="btn-rec">Cotizar proyecto <ArrowRight size={16} /></a>
+        <Link to="/plugins" className="btn-secondary">Mis plugins</Link>
+      </CabeceraPagina>
 
-      {/* ── HERO ── */}
-      <section className="relative min-h-[88vh] flex flex-col justify-center overflow-hidden">
-        <div className="absolute inset-0" style={{
-          background: 'radial-gradient(ellipse 80% 70% at 10% 50%, rgba(79,216,232,0.07) 0%, transparent 55%), #07090E'
-        }} />
-        <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
+      <Reveal><FormaDeOnda alto={90} /></Reveal>
 
-        {/* Waveform de fondo */}
-        <div className="absolute right-10 top-1/2 -translate-y-1/2 opacity-15 pointer-events-none hidden lg:block">
-          <Waveform bars={38} color="#4FD8E8" />
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-6 py-20 w-full">
-          <div ref={heroRef} className="reveal max-w-3xl">
-            <div className="badge badge-cyan mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-accent animate-pulse-dot" />
-              01 · Audio & Doblaje
-            </div>
-            <h1 style={{
-              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
-              fontSize: 'clamp(60px, 10vw, 118px)',
-              lineHeight: 0.9, color: 'white',
-            }}>
-              La voz detrás<br />
-              <span className="text-grad-cyan">de las grandes</span><br />
-              plataformas
-            </h1>
-            <p className="text-text-muted text-lg md:text-xl leading-relaxed mt-6 max-w-xl">
-              13 años en estudios de primer nivel. Pro Tools Certified. Proyectos para Netflix, Disney, HBO, Amazon y más — desde CDMX para el mundo.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-9">
-              <a href="https://wa.me/5215500000000" target="_blank" rel="noreferrer"
-                className="btn-primary" style={{ background: '#4FD8E8', color: '#07090E' }}>
-                Cotizar proyecto <ArrowRight size={16} />
-              </a>
-              <Link to="/contacto" className="btn-secondary"
-                style={{ color: '#4FD8E8', borderColor: 'rgba(79,216,232,0.35)' }}>
-                Más información
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── STATS ── */}
-      <section style={{ borderTop: '0.5px solid #1E2730', borderBottom: '0.5px solid #1E2730' }}>
-        <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-2 md:grid-cols-4 gap-10">
-          <StatCard value="13+" label="Años de experiencia" delay="reveal-d1" />
-          <StatCard value="500+" label="Proyectos de doblaje" delay="reveal-d2" />
-          <StatCard value="8+" label="Plataformas internacionales" delay="reveal-d3" />
-          <StatCard value="Pro" label="Avid Pro Tools Certified" delay="reveal-d4" />
-        </div>
-      </section>
-
-      {/* ── NETWORKS ── */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div ref={netRef} className="reveal text-center mb-14">
-            <p className="section-label mb-3">Plataformas & redes</p>
-            <h2 style={{
-              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
-              fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white'
-            }}>
-              He trabajado proyectos para
-            </h2>
-            <p className="text-text-muted mt-3 max-w-lg mx-auto text-sm leading-relaxed">
-              En estudios de doblaje de primer nivel en CDMX, he contribuido a producciones de las principales plataformas y cadenas internacionales.
-            </p>
-          </div>
-          <div className="grid grid-cols-4 md:grid-cols-8 gap-4">
-            {networks.map((n, i) => (
-              <NetworkCard key={n.name} name={n.name} label={n.label} i={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="divider mx-6" />
-
-      {/* ── SERVICIOS ── */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div ref={servRef} className="reveal mb-14">
-          <p className="section-label mb-3">Servicios</p>
-          <h2 style={{
-            fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
-            fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white'
-          }}>
-            Qué puedo hacer <span className="text-grad-cyan">por tu proyecto</span>
-          </h2>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {services.map((s, i) => (
-            <ServiceCard key={s.title} s={s} delay={`reveal-d${(i % 2) + 1}`} />
+      <section className="contenedor py-24 md:py-32">
+        <Reveal><Rotulo n="A">Servicios</Rotulo></Reveal>
+        <div className="grid md:grid-cols-2 mt-10 border-t border-border-dim">
+          {servicios.map((s, i) => (
+            <Reveal key={s.t} delay={(i % 2) * 0.06} className={`py-10 md:py-12 border-b border-border-dim ${i % 2 ? 'md:pl-10 md:border-l' : 'md:pr-10'}`}>
+              <span className="font-mono text-xs text-text-faint">0{i + 1}</span>
+              <h2 className="titulo-s mt-3">{s.t}</h2>
+              <p className="text-text-muted leading-relaxed mt-4 max-w-md">{s.d}</p>
+              <div className="flex flex-wrap gap-2 mt-6">{s.tags.map(t => <span key={t} className="chip">{t}</span>)}</div>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* ── TIMELINE ── */}
-      <section style={{ borderTop: '0.5px solid #1E2730' }}>
-        <div className="max-w-4xl mx-auto px-6 py-24">
-          <div ref={tlRef} className="reveal text-center mb-14">
-            <p className="section-label mb-3">Trayectoria</p>
-            <h2 style={{
-              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
-              fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white'
-            }}>
-              De la cabina al <span className="text-grad-cyan">mundo digital</span>
-            </h2>
-          </div>
-          <div className="relative pl-8 border-l" style={{ borderColor: '#26303F' }}>
-            {timeline.map((t, i) => (
-              <TimelineItem key={i} t={t} i={i} />
+      <section className="border-y border-border-dim bg-surface/40">
+        <div className="contenedor py-24 md:py-32 grid lg:grid-cols-[0.8fr_1.2fr] gap-14">
+          <Reveal>
+            <Rotulo n="B">Créditos</Rotulo>
+            <h2 className="titulo-m mt-6">He trabajado en proyectos para</h2>
+            <p className="text-text-muted leading-relaxed mt-6 max-w-sm">Desde estudios de doblaje en CDMX, en producciones de las principales plataformas y cadenas.</p>
+          </Reveal>
+          <Reveal delay={0.08} className="grid grid-cols-2 sm:grid-cols-4 border-l border-t border-border-dim">
+            {plataformas.map(p => (
+              <div key={p} className="aspect-[4/3] flex items-center justify-center text-center px-3 border-r border-b border-border-dim font-display font-semibold text-lg md:text-xl tracking-tight text-text-muted hover:text-text-primary hover:bg-surface transition-colors">{p}</div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section style={{ borderTop: '0.5px solid #1E2730' }}>
-        <div ref={ctaRef} className="reveal max-w-7xl mx-auto px-6 py-28 text-center">
-          <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-xl"
-            style={{ background: 'rgba(79,216,232,0.06)', border: '0.5px solid rgba(79,216,232,0.2)' }}>
-            <CheckCircle2 size={14} style={{ color: '#4FD8E8' }} />
-            <span className="text-sm" style={{ color: '#4FD8E8' }}>Disponible para proyectos</span>
-          </div>
-          <h2 className="text-white mb-6" style={{
-            fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
-            fontSize: 'clamp(40px,6vw,80px)', lineHeight: 0.95
-          }}>
-            ¿Tienes un proyecto de <span className="text-grad-cyan">audio</span>?
-          </h2>
-          <p className="text-text-muted max-w-md mx-auto mb-10 leading-relaxed">
-            Edición, mezcla, masterización o dirección de doblaje. Te respondo en menos de 24 horas.
-          </p>
-          <a href="https://wa.me/5215500000000" target="_blank" rel="noreferrer"
-            className="btn-primary text-lg px-8 py-4"
-            style={{ background: '#4FD8E8', color: '#07090E' }}>
-            Hablemos por WhatsApp <ArrowRight size={18} />
-          </a>
+      <section className="contenedor py-24 md:py-32">
+        <Reveal><Rotulo n="C">Trayectoria</Rotulo></Reveal>
+        <div className="mt-10">
+          {trayectoria.map(([a, t, d], i) => (
+            <Reveal key={a} delay={i * 0.04} className="grid grid-cols-[72px_1fr] md:grid-cols-[160px_1fr_1.2fr] gap-x-6 gap-y-2 py-7 border-t border-border-dim last:border-b items-baseline">
+              <span className="font-mono text-sm text-rec">{a}</span>
+              <h3 className="font-display font-bold text-2xl md:text-3xl tracking-tight">{t}</h3>
+              <p className="text-text-muted leading-relaxed col-start-2 md:col-start-3">{d}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
     </main>

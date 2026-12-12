@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Mail, Check, X, RotateCcw, Download } from 'lucide-react'
 import { todos } from '../data/plugins'
 
-const display = { fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif" }
+const display = { fontFamily: "'Bricolage Grotesque', sans-serif", letterSpacing: '-0.04em' }
 const nombrePlugin = id => todos.find(p => p.id === id)?.nombre || id
 const fecha = s => (s ? new Date(s).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) : '')
 
@@ -93,7 +93,7 @@ export default function BetaPanel() {
   }, [respuestas])
 
   if (!clave) return (
-    <main className="pt-[68px]"><section className="max-w-sm mx-auto px-6 py-24">
+    <main className="pt-24 md:pt-28"><section className="max-w-sm mx-auto px-6 py-24">
       <form onSubmit={e => { e.preventDefault(); sessionStorage.setItem('avc-panel', entrada); setClave(entrada) }} className="panel p-6 flex flex-col gap-4">
         <h1 className="text-white" style={{ ...display, fontSize: 32 }}>Panel de la beta</h1>
         <input type="password" className="campo" placeholder="Clave del panel" value={entrada} onChange={e => setEntrada(e.target.value)} />
@@ -127,7 +127,7 @@ export default function BetaPanel() {
   )
 
   return (
-    <main className="pt-[68px]">
+    <main className="pt-24 md:pt-28">
       <section className="max-w-6xl mx-auto px-6 pt-12 pb-24 flex flex-col gap-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -163,7 +163,7 @@ export default function BetaPanel() {
               <table className="w-full text-sm">
                 <thead className="text-text-muted text-xs"><tr><th className="text-left py-2">Plugin</th><th>Respuestas</th><th>Sonido</th><th>Facilidad</th><th>Consumo</th></tr></thead>
                 <tbody>{resumen.map(r => (
-                  <tr key={r.id} style={{ borderTop: '1px solid #1E2730' }}><td className="py-2 text-text-primary">{nombrePlugin(r.id)}</td>
+                  <tr key={r.id} style={{ borderTop: '1px solid #1F1F23' }}><td className="py-2 text-text-primary">{nombrePlugin(r.id)}</td>
                     <td className="text-center text-text-muted">{r.n}</td>{['sonido', 'facil', 'cpu'].map(k => <td key={k} className="text-center font-mono" style={{ color: r[k] >= 4 ? '#6EE7A0' : r[k] >= 3 ? '#F7C948' : '#FF8A65' }}>{r[k].toFixed(1)}</td>)}</tr>
                 ))}</tbody>
               </table>
