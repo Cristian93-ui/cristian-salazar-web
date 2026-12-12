@@ -9,7 +9,7 @@ const DEDICA = ['Mezcla de música', 'Master', 'Producción musical', 'Post de c
 
 const pasos = [
   ['Te registras', 'Con tus datos y el DAW que usas. Toma un minuto.'],
-  ['Te aprobamos', 'Revisamos cada registro a mano. Te llega un correo con tu código y la descarga.'],
+  ['Te llega tu acceso', 'Mientras haya lugares, te llega al momento un correo con tu código y la descarga.'],
   ['Pruebas 30 días', 'Toda la suite completa, sin límites, en tus proyectos reales.'],
   ['Nos cuentas', 'Cada semana, un cuestionario de 3 minutos. Tu opinión decide qué mejoramos.'],
 ]
@@ -17,6 +17,7 @@ const pasos = [
 export default function Beta() {
   const [d, setD] = useState({ dedica: [] })
   const [estado, setEstado] = useState('')    // '', enviando, listo, error
+  const [alta, setAlta] = useState('')        // estado que devolvió el registro: aprobado, espera, pendiente
   const [msg, setMsg] = useState('')
   const cambia = k => e => setD(v => ({ ...v, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
   const alterna = x => setD(v => ({ ...v, dedica: v.dedica.includes(x) ? v.dedica.filter(y => y !== x) : [...v.dedica, x] }))
@@ -31,7 +32,7 @@ export default function Beta() {
       })
       const j = await r.json()
       if (!r.ok) throw new Error(j.error || 'No se pudo enviar.')
-      setEstado('listo')
+      setEstado('listo'); setAlta(j.yaRegistrado ? '' : j.estado || '')
       setMsg(j.yaRegistrado ? 'Ese correo ya estaba registrado. Si ya te aprobamos, busca nuestro correo (revisa spam).' : '')
     } catch (err) { setEstado('error'); setMsg(err.message) }
   }
@@ -63,9 +64,9 @@ export default function Beta() {
           {estado === 'listo' ? (
             <div className="py-10 text-center">
               <div className="w-14 h-14 rounded-full mx-auto flex items-center justify-center" style={{ background: 'rgba(110,231,160,0.12)', color: '#6EE7A0' }}><Check size={28} /></div>
-              <h2 className="text-white mt-5" style={{ ...display, fontSize: 40 }}>¡Listo, ya estás en la lista!</h2>
+              <h2 className="text-white mt-5" style={{ ...display, fontSize: 40 }}>{alta === 'aprobado' ? '¡Listo, ya estás dentro!' : '¡Listo, ya estás en la lista!'}</h2>
               <p className="text-text-muted mt-3 max-w-sm mx-auto leading-relaxed">
-                {msg || 'Revisamos cada registro a mano. Cuando te aprobemos te llega un correo con tu código de activación y el enlace de descarga.'}
+                {msg || (alta === 'aprobado' ? 'Te acabamos de mandar un correo con tu código de activación y el enlace de descarga. Si no lo ves en unos minutos, revisa spam o promociones.' : 'Por ahora se llenaron los lugares de la beta. Quedaste en lista de espera: en cuanto se abra un lugar te llega un correo con tu código y la descarga.')}
               </p>
             </div>
           ) : (

@@ -173,7 +173,7 @@ export default function BetaMia() {
             </div>
             {yo.estado !== 'aprobado' ? (
               <div className="panel p-6 text-text-muted">
-                {yo.estado === 'rechazado' ? 'Esta vez no pudimos incluirte en la beta. Te avisamos cuando abramos más lugares.' : 'Tu registro está en revisión. Te avisamos por correo cuando te aprobemos.'}
+                {yo.estado === 'rechazado' ? 'Esta vez no pudimos incluirte en la beta. Te avisamos cuando abramos más lugares.' : 'Estás en lista de espera. Te avisamos por correo en cuanto se abra un lugar.'}
               </div>
             ) : yo.vencido ? (
               <div className="panel p-6 text-text-muted">Tu beta terminó el {yo.vence}. ¡Gracias por probar AVC Suite! Te avisamos del lanzamiento.</div>

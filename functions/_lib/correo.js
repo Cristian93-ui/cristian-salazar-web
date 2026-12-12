@@ -24,15 +24,16 @@ export async function enviarCorreo(env, { para, asunto, texto, html, responderA 
 }
 
 // Aviso a Cristian: alguien se registró.
-export function avisoRegistro(env, t, origen) {
+export function avisoRegistro(env, t, origen, estado = 'pendiente') {
+  const nota = estado === 'aprobado' ? 'Se aprobó solo y ya le llegó su acceso.' : estado === 'espera' ? 'Se llenaron los lugares: quedó en lista de espera. Puedes aprobarlo a mano o subir el tope en el panel.' : 'Está pendiente: apruébalo en el panel.'
   if (!env.AVISOS_CORREO) return Promise.resolve({ ok: false })
   const filas = [['Nombre', t.nombre], ['Correo', t.correo], ['País', t.pais], ['WhatsApp', t.whatsapp], ['DAW', t.daw], ['Equipo', t.sistema],
     ['Se dedica a', t.dedica], ['Plugins que usa', t.plugins_actuales], ['Cómo se enteró', t.como_supo]].filter(f => f[1])
-  const texto = `Nuevo registro en la beta de AVC Suite\n\n${filas.map(f => `${f[0]}: ${f[1]}`).join('\n')}\n\nApruébalo aquí: ${origen}/beta/panel`
-  const html = `<div style="font:15px/1.6 system-ui,sans-serif;color:#151922"><h2 style="margin:0 0 12px">Nuevo registro en la beta</h2>
+  const texto = `Nuevo registro en la beta de AVC Suite\n\n${filas.map(f => `${f[0]}: ${f[1]}`).join('\n')}\n\n${nota}\nPanel: ${origen}/beta/panel`
+  const html = `<div style="font:15px/1.6 system-ui,sans-serif;color:#151922"><h2 style="margin:0 0 12px">Nuevo registro en la beta</h2><p style="margin:0 0 12px">${esc(nota)}</p>
 <table cellpadding="6" style="border-collapse:collapse">${filas.map(f => `<tr><td style="color:#667089">${esc(f[0])}</td><td><b>${esc(f[1])}</b></td></tr>`).join('')}</table>
-<p><a href="${origen}/beta/panel" style="display:inline-block;margin-top:12px;background:#FF4D2E;color:#151922;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600">Abrir el panel para aprobar</a></p></div>`
-  return enviarCorreo(env, { para: env.AVISOS_CORREO, asunto: `Beta AVC: se registró ${t.nombre}`, texto, html, responderA: t.correo })
+<p><a href="${origen}/beta/panel" style="display:inline-block;margin-top:12px;background:#FF4D2E;color:#151922;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600">Abrir el panel</a></p></div>`
+  return enviarCorreo(env, { para: env.AVISOS_CORREO, asunto: `Beta AVC: se registró ${t.nombre}${estado === 'aprobado' ? ' (aprobado)' : estado === 'espera' ? ' (lista de espera)' : ''}`, texto, html, responderA: t.correo })
 }
 
 // Bienvenida al tester aprobado: su página personal y su código.

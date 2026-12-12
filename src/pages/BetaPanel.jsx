@@ -58,15 +58,22 @@ export default function BetaPanel() {
   const [vista, setVista] = useState('testers')
   const [err, setErr] = useState('')
   const [ocupado, setOcupado] = useState('')
+  const [aj, setAj] = useState(null)          // { auto, tope, aprobados }
+  const [tope, setTope] = useState('')
 
   const api = (ruta, opts = {}) => fetch('/api/beta/admin/' + ruta, { ...opts, headers: { authorization: 'Bearer ' + clave, 'content-type': 'application/json' } })
     .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Error'); return j })
 
-  const cargar = () => Promise.all([api('testers'), api('respuestas')])
-    .then(([a, b]) => { setTesters(a.testers); setRespuestas(b.respuestas); setErr('') })
+  const cargar = () => Promise.all([api('testers'), api('respuestas'), api('ajustes')])
+    .then(([a, b, c]) => { setTesters(a.testers); setRespuestas(b.respuestas); setAj(c); setTope(String(c.tope)); setErr('') })
     .catch(e => { setErr(e.message); if (/Clave/.test(e.message)) { sessionStorage.removeItem('avc-panel'); setClave('') } })
 
   useEffect(() => { if (clave) cargar() }, [clave])   // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function guardarAj(cambio) {
+    try { const c = await api('ajustes', { method: 'POST', body: JSON.stringify(cambio) }); setAj(c); setTope(String(c.tope)) }
+    catch (e) { setErr(e.message) }
+  }
 
   async function accion(t, ruta, cuerpo) {
     setOcupado(t.id)
@@ -143,14 +150,27 @@ export default function BetaPanel() {
         {!testers ? <p className="text-text-muted">Cargando…</p> : vista === 'testers' ? (
           <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {[['Por aprobar', grupos.pendiente.length, '#F7C948'], ['En la beta', grupos.aprobado.length, '#6EE7A0'], ['Cuestionarios', respuestas.length, '#4FD8E8'], ['Sin contestar esta semana', sinContestar.length, '#FF8A65']].map(([t, n, c]) => (
+              {[[aj?.auto ? 'Lista de espera' : 'Por aprobar', grupos.pendiente.length, '#F7C948'], ['En la beta', grupos.aprobado.length, '#6EE7A0'], ['Cuestionarios', respuestas.length, '#4FD8E8'], ['Sin contestar esta semana', sinContestar.length, '#FF8A65']].map(([t, n, c]) => (
                 <div key={t} className="panel p-4"><div className="text-xs text-text-muted">{t}</div><div className="text-3xl font-semibold mt-1" style={{ color: c }}>{n}</div></div>
               ))}
             </div>
             {sinContestar.length > 0 && <a href={correoRecordatorio(sinContestar, Math.max(...sinContestar.map(t => t.semana)))} className="btn-secondary self-start text-sm"><Mail size={14} /> Recordatorio a los {sinContestar.length} que no han contestado</a>}
+            {aj && (
+              <div className="panel p-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                <label className="flex items-center gap-2 text-text-primary cursor-pointer">
+                  <input type="checkbox" checked={aj.auto} onChange={e => guardarAj({ auto: e.target.checked })} />
+                  Aprobar solos al registrarse
+                </label>
+                <form onSubmit={e => { e.preventDefault(); guardarAj({ tope: Number(tope) }) }} className="flex items-center gap-2 text-text-muted">
+                  hasta <input type="number" min="0" className="campo w-20 py-1" value={tope} onChange={e => setTope(e.target.value)} /> personas
+                  {String(aj.tope) !== tope && <button className="btn-secondary text-xs py-1 px-3">Guardar</button>}
+                </form>
+                <span className="text-text-muted">{aj.aprobados} de {aj.tope} lugares ocupados{aj.auto && aj.aprobados >= aj.tope ? ' · los nuevos quedan en lista de espera' : ''}</span>
+              </div>
+            )}
             {['pendiente', 'aprobado', 'rechazado'].map(e => grupos[e].length > 0 && (
               <div key={e} className="flex flex-col gap-2">
-                <h2 className="text-white" style={{ ...display, fontSize: 26 }}>{{ pendiente: 'Por aprobar', aprobado: 'En la beta', rechazado: 'Rechazados' }[e]}</h2>
+                <h2 className="text-white" style={{ ...display, fontSize: 26 }}>{{ pendiente: aj?.auto ? 'Lista de espera' : 'Por aprobar', aprobado: 'En la beta', rechazado: 'Rechazados' }[e]}</h2>
                 {grupos[e].map(t => <Fila key={t.id} t={t} />)}
               </div>
             ))}
