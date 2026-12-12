@@ -1,0 +1,11 @@
+# Worker pequeño que manda los correos de la beta. Pages no tiene el binding de correo,
+# así que el sitio lo llama por service binding (CORREO). Sin URL pública.
+name = "avc-correo"
+main = "index.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["beta@cristiansalazar.com.mx"]

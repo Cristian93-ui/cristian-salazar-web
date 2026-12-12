@@ -1,15 +1,22 @@
-// Envío de correos con Cloudflare Email Service (binding EMAIL). Si el binding no está, no falla: devuelve ok:false
+// Envío de correos con Cloudflare Email Service (Worker avc-correo por service binding). Si el binding no está, no falla: devuelve ok:false
 // y el panel sigue ofreciendo el botón manual.
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 
 export async function enviarCorreo(env, { para, asunto, texto, html, responderA }) {
-  if (!env.EMAIL || !env.CORREO_REMITENTE) return { ok: false, motivo: 'sin-configurar' }
+  if ((!env.CORREO && !env.EMAIL) || !env.CORREO_REMITENTE) return { ok: false, motivo: 'sin-configurar' }
+  const msg = {
+    from: { email: env.CORREO_REMITENTE, name: 'Audiovisual Code' },
+    to: para, subject: asunto, text: texto, html: html || `<pre style="font:15px/1.6 system-ui,sans-serif;white-space:pre-wrap">${esc(texto)}</pre>`,
+    ...(responderA ? { replyTo: responderA } : {}),
+  }
   try {
-    await env.EMAIL.send({
-      from: { email: env.CORREO_REMITENTE, name: 'Audiovisual Code' },
-      to: para, subject: asunto, text: texto, html: html || `<pre style="font:15px/1.6 system-ui,sans-serif;white-space:pre-wrap">${esc(texto)}</pre>`,
-      ...(responderA ? { replyTo: responderA } : {}),
-    })
+    if (env.CORREO) {
+      // Worker avc-correo (Pages no tiene el binding de correo directo)
+      const r = await env.CORREO.fetch('https://avc-correo/enviar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(msg) })
+      const d = await r.json().catch(() => ({}))
+      return d.ok ? { ok: true } : { ok: false, motivo: d.motivo || `http ${r.status}` }
+    }
+    await env.EMAIL.send(msg)
     return { ok: true }
   } catch (e) {
     return { ok: false, motivo: String(e?.message || e) }

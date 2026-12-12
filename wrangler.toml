@@ -14,9 +14,15 @@ migrations_dir = "migrations"
 binding = "DESCARGAS"
 bucket_name = "avc-beta-descargas"
 
+[[services]]
+binding = "CORREO"
+service = "avc-correo"
+
 [vars]
 ARCHIVO_INSTALADOR = "AVC Suite Beta 0.9.0.pkg"
 DIAS_BETA = "30"
+CORREO_REMITENTE = "beta@cristiansalazar.com.mx"
+AVISOS_CORREO = "cristian93salazar@gmail.com"
 
 # Vistas previas (cualquier otra rama): base y descargas aparte
 [env.preview]
@@ -30,6 +36,12 @@ migrations_dir = "migrations"
 binding = "DESCARGAS"
 bucket_name = "avc-beta-descargas-prueba"
 
+[[env.preview.services]]
+binding = "CORREO"
+service = "avc-correo"
+
 [env.preview.vars]
 ARCHIVO_INSTALADOR = "AVC Suite Beta 0.9.0.pkg"
 DIAS_BETA = "30"
+CORREO_REMITENTE = "beta@cristiansalazar.com.mx"
+AVISOS_CORREO = "cristian93salazar@gmail.com"
