@@ -7,7 +7,7 @@ import calmaImg from '../assets/plugins/calma.jpg'
 import eqImg from '../assets/plugins/eq.jpg'
 import huecoImg from '../assets/plugins/hueco.jpg'
 
-const formatos = [['AU', 'Logic Pro, GarageBand, Final Cut'], ['VST3', 'REAPER, Ableton, Cubase, Studio One'], ['AAX', 'Pro Tools · en cuanto tengamos la firma de Avid']]
+const formatos = [['AU', 'Logic Pro, GarageBand, Final Cut'], ['VST3', 'REAPER, Ableton, Cubase, Studio One'], ['Mac y Windows', 'Apple Silicon, Intel y Windows 10 u 11 de 64 bits']]
 
 export default function Plugins() {
   const [filtro, setFiltro] = useState('Todos')
@@ -18,11 +18,11 @@ export default function Plugins() {
       <section className="contenedor pt-36 md:pt-44 pb-16 grid lg:grid-cols-[1fr_0.9fr] gap-14 items-end">
         <div>
           <Reveal><Rotulo n="02">Audiovisual Code · AVC Suite</Rotulo></Reveal>
-          <Reveal delay={0.05}><h1 className="titulo-l mt-6">{total} plugins con <span className="serif font-normal text-cyan-accent">nombres</span> que se entienden.</h1></Reveal>
+          <Reveal delay={0.05}><h1 className="titulo-l mt-6">{total} plugins para <span className="serif font-normal text-cyan-accent">limpiar,</span> mezclar y terminar.</h1></Reveal>
           <Reveal delay={0.1}>
             <p className="text-text-muted text-lg md:text-xl leading-relaxed mt-8 max-w-xl">
-              En tu DAW los encuentras bajo <span className="text-text-primary">Audiovisual Code</span> y todos empiezan con <span className="font-mono text-text-primary">AVC</span>.
-              Si buscas quitar ruido, se llama Reducción de ruido. Así de simple.
+              Una suite completa con la misma interfaz en todos: abres uno y ya sabes usar los demás.
+              En tu DAW los encuentras bajo <span className="text-text-primary">Audiovisual Code</span>.
             </p>
           </Reveal>
           <Reveal delay={0.15} className="flex flex-wrap gap-3 mt-10">
@@ -38,7 +38,7 @@ export default function Plugins() {
       <section className="contenedor grid md:grid-cols-3 border-y border-border-dim">
         {formatos.map(([f, d], i) => (
           <Reveal key={f} delay={i * 0.05} className={`py-8 ${i ? 'md:pl-8 md:border-l border-t md:border-t-0 border-border-dim' : ''}`}>
-            <div className={`font-mono text-sm ${f === 'AAX' ? 'text-text-faint' : 'text-cyan-accent'}`}>{f}</div>
+            <div className={`font-mono text-sm text-cyan-accent`}>{f}</div>
             <div className="text-text-muted text-sm mt-2">{d}</div>
           </Reveal>
         ))}
@@ -79,7 +79,7 @@ export default function Plugins() {
         </Reveal>
         <Reveal delay={0.08} className="md:max-w-sm">
           <h2 className="titulo-m">Pruébala en tus sesiones reales.</h2>
-          <p className="text-text-muted leading-relaxed mt-5">Mac con macOS 11 o posterior, Apple Silicon e Intel. Te aprobamos, te llega tu código y nos cuentas cada semana qué te pareció.</p>
+          <p className="text-text-muted leading-relaxed mt-5">Mac y Windows. Te aprobamos, te llega tu código y nos cuentas cada semana qué te pareció.</p>
           <Link to="/beta" className="btn-rec mt-8">Entrar a la beta <ArrowRight size={16} /></Link>
         </Reveal>
       </section>

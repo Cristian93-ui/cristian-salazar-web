@@ -12,6 +12,6 @@ export async function onRequestGet({ request, env }) {
   return json({
     nombre: tester.nombre, estado: tester.estado, vence: tester.vence, vencido: vencido(tester),
     clave: tester.estado === 'aprobado' ? tester.clave : null,
-    semana, contestada, archivo: env.ARCHIVO_INSTALADOR,
+    semana, contestada, archivo: env.ARCHIVO_INSTALADOR, archivoWin: env.ARCHIVO_INSTALADOR_WIN || null,
   })
 }

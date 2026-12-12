@@ -46,7 +46,7 @@ export default function Beta() {
           </h1>
           <p className="text-text-muted text-lg leading-relaxed mt-5 max-w-lg">
             Buscamos ingenieros, productores y editores que usen los {total} plugins en trabajo real y nos digan la verdad.
-            Mac (Apple Silicon e Intel), AU y VST3. Pro Tools llega más adelante.
+            Para Mac y Windows, en AU y VST3.
           </p>
           <ol className="mt-10 flex flex-col gap-5">
             {pasos.map(([t, x], i) => (
@@ -81,9 +81,9 @@ export default function Beta() {
                   <select required className="campo" value={d.daw || ''} onChange={cambia('daw')}>
                     <option value="">Elige uno</option>{DAWS.map(x => <option key={x}>{x}</option>)}
                   </select></label>
-                <label><span className="etiqueta">Tu Mac</span>
+                <label><span className="etiqueta">Tu equipo</span>
                   <select className="campo" value={d.sistema || ''} onChange={cambia('sistema')}>
-                    <option value="">Elige</option><option>Apple Silicon (M1, M2, M3, M4…)</option><option>Intel</option><option>No sé</option><option>Uso Windows</option>
+                    <option value="">Elige</option><option>Mac Apple Silicon (M1 en adelante)</option><option>Mac Intel</option><option>Windows</option>
                   </select></label>
               </div>
               <div>

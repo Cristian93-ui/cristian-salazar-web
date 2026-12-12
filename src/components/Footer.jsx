@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mt-20 pt-10 border-t border-border-dim">
           <div className="col-span-2">
             <div className="flex items-center gap-3"><span className="punto-rec" /><span className="font-display font-bold text-xl tracking-tight">Cristian Salazar</span></div>
-            <p className="text-text-muted text-sm leading-relaxed mt-4 max-w-sm">Ingeniero de audio en CDMX. Fundador de Audiovisual Code, junto con Memo y Agus.</p>
+            <p className="text-text-muted text-sm leading-relaxed mt-4 max-w-sm">Ingeniero de audio en CDMX. Plugins y herramientas de audio con Audiovisual Code.</p>
             <a href={WHATSAPP} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 mt-6 text-sm text-text-primary hover:text-rec transition-colors">
               WhatsApp {WHATSAPP_VISIBLE} <ArrowUpRight size={14} />
             </a>

@@ -7,7 +7,7 @@ export const WHATSAPP_VISIBLE = '55 3014 6439'
 
 export const mundos = [
   { n: '01', titulo: 'Audio y doblaje', ruta: '/audio', desc: 'Edición, mezcla, master y dirección de doblaje. 13 años en estudios de primer nivel.' },
-  { n: '02', titulo: 'Plugins AVC', ruta: '/plugins', desc: '41 plugins de Audiovisual Code. Nombres claros, sonido honesto. Beta gratis 30 días.' },
+  { n: '02', titulo: 'Plugins AVC', ruta: '/plugins', desc: '41 plugins de Audiovisual Code para limpieza, mezcla y master. Beta gratis 30 días.' },
   { n: '03', titulo: 'Web e IA', ruta: '/digital', desc: 'Sitios rápidos, automatizaciones con n8n y asistentes con IA para tu negocio.' },
   { n: '04', titulo: 'Estudio y podcast', ruta: '/estudio', desc: 'Producción de podcast, grabación y contenido, con Freemium Studio en CDMX.' },
 ]

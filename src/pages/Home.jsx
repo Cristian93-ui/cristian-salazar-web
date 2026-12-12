@@ -69,12 +69,12 @@ export default function Home() {
           <div>
             <Reveal><Rotulo n="AVC">Audiovisual Code</Rotulo></Reveal>
             <Reveal delay={0.05}>
-              <h2 className="titulo-l mt-6">{total} plugins.<br /><span className="serif text-cyan-accent font-normal">Cada nombre dice</span><br />lo que hace.</h2>
+              <h2 className="titulo-l mt-6">{total} plugins.<br /><span className="serif text-cyan-accent font-normal">De la cabina</span><br />a tu sesión.</h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="text-text-muted text-lg leading-relaxed mt-8 max-w-md">
                 Reducción de ruido, EQ, compresores, reverbs, loudness y más, con la misma interfaz en todos.
-                AU y VST3 para Mac. Pro Tools llega en cuanto tengamos la firma de Avid.
+                Para Mac y Windows, en AU y VST3.
               </p>
             </Reveal>
             <Reveal delay={0.15} className="mt-10 flex flex-col">
