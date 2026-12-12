@@ -20,7 +20,7 @@ Tu código de activación (vale para toda la suite hasta el ${t.vence}):
 ${t.clave}
 
 Cómo empezar:
-1. Descarga el instalador desde tu página e instálalo (si macOS no lo deja abrir: clic derecho > Abrir).
+1. Descarga el instalador desde tu página e instálalo (si macOS no lo deja abrir: Ajustes del Sistema > Privacidad y seguridad > «Abrir de todos modos»).
 2. Abre cualquier plugin AVC en tu DAW, toca la etiqueta de abajo a la derecha y usa «Pegar y activar».
 3. Cada lunes se abre un cuestionario de 3 minutos en tu misma página.
 

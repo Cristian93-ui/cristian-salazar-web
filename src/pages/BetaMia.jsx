@@ -182,7 +182,7 @@ export default function BetaMia() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="panel p-6 flex flex-col gap-4">
                     <div className="text-text-primary font-semibold">1. Descarga e instala</div>
-                    <p className="text-text-muted text-sm leading-relaxed">Un solo instalador con toda la suite. En Mac, si no te deja abrirlo: clic derecho en el instalador → Abrir → Abrir.</p>
+                    <p className="text-text-muted text-sm leading-relaxed">Un solo instalador con toda la suite. En Mac, si dice que no se puede abrir: ve a Ajustes del Sistema → Privacidad y seguridad y toca «Abrir de todos modos».</p>
                     <a href={'/api/beta/descarga?t=' + encodeURIComponent(t)} className="btn-primary justify-center"><Download size={16} /> Descargar para Mac</a>
                     {yo.archivoWin && <a href={'/api/beta/descarga?so=win&t=' + encodeURIComponent(t)} className="btn-secondary justify-center"><Download size={16} /> Descargar para Windows</a>}
                   </div>
