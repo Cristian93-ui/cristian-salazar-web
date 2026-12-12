@@ -76,7 +76,7 @@ export default function Home() {
           {[0, 1].map(k => (
             <div key={k} className="flex shrink-0">
               {todos.map(p => (
-                <span key={p.id + k} className="font-display font-bold text-3xl md:text-4xl tracking-tight px-6 flex items-center gap-6" style={{ color: 'transparent', WebkitTextStroke: '1px #4A4844' }}>
+                <span key={p.id + k} className="font-display font-bold text-3xl md:text-4xl tracking-tight px-6 flex items-center gap-6" style={{ color: 'transparent', WebkitTextStroke: '1px #55607A' }}>
                   {p.nombre}<span className="w-1.5 h-1.5 rounded-full" style={{ background: p.color }} />
                 </span>
               ))}

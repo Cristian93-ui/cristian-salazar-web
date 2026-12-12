@@ -33,7 +33,7 @@ export default function Carrusel({ ids = ['eq', 'calma', 'reverb', 'loudness', '
         <div className="flex gap-1.5 shrink-0">
           {lista.map((q, k) => (
             <button key={q.id} onClick={() => setI(k)} aria-label={q.nombre} className="h-1.5 rounded-full transition-all duration-300"
-              style={{ width: k === i ? 28 : 8, background: k === i ? p.color : '#2B2B30' }} />
+              style={{ width: k === i ? 28 : 8, background: k === i ? p.color : '#3A4254' }} />
           ))}
         </div>
       </div>

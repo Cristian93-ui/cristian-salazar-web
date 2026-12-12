@@ -13,7 +13,7 @@ function Estrellas({ valor, onChange }) {
     <div className="flex gap-1">
       {[1, 2, 3, 4, 5].map(n => (
         <button type="button" key={n} onClick={() => onChange(n)} className="w-7 h-7 rounded text-xs font-mono"
-          style={n <= (valor || 0) ? { background: '#EEEBE5', color: '#0C0C0D' } : { border: '1px solid #2B2B30', color: '#8E8B85' }}>{n}</button>
+          style={n <= (valor || 0) ? { background: '#EEEBE5', color: '#151922' } : { border: '1px solid #3A4254', color: '#9CA5B4' }}>{n}</button>
       ))}
     </div>
   )
@@ -24,7 +24,7 @@ function Opciones({ opciones, valor, onChange }) {
     <div className="flex flex-wrap gap-2">
       {opciones.map(o => (
         <button type="button" key={o} onClick={() => onChange(o)} className="text-sm px-3 py-1.5 rounded-full"
-          style={valor === o ? { background: 'rgba(238,235,229,0.1)', color: '#EEEBE5', border: '1px solid rgba(238,235,229,0.5)' } : { color: '#8E8B85', border: '1px solid #2B2B30' }}>{o}</button>
+          style={valor === o ? { background: 'rgba(238,235,229,0.1)', color: '#EEEBE5', border: '1px solid rgba(238,235,229,0.5)' } : { color: '#9CA5B4', border: '1px solid #3A4254' }}>{o}</button>
       ))}
     </div>
   )
@@ -68,7 +68,7 @@ function Cuestionario({ token, semana, contestada }) {
               <div className="flex flex-wrap gap-2">
                 {c.plugins.map(p => (
                   <button type="button" key={p.id} onClick={() => usa(p.id)} className="text-sm px-3 py-1.5 rounded-full"
-                    style={r.usados.includes(p.id) ? { background: 'rgba(238,235,229,0.1)', color: '#EEEBE5', border: '1px solid rgba(238,235,229,0.5)' } : { color: '#8E8B85', border: '1px solid #2B2B30' }}>{p.nombre}</button>
+                    style={r.usados.includes(p.id) ? { background: 'rgba(238,235,229,0.1)', color: '#EEEBE5', border: '1px solid rgba(238,235,229,0.5)' } : { color: '#9CA5B4', border: '1px solid #3A4254' }}>{p.nombre}</button>
                 ))}
               </div>
             </div>
@@ -79,9 +79,9 @@ function Cuestionario({ token, semana, contestada }) {
       {r.usados.length > 0 && (
         <div>
           <span className="etiqueta">2. Califica de 1 a 5 los que usaste</span>
-          <div className="flex flex-col divide-y" style={{ borderColor: '#1F1F23' }}>
+          <div className="flex flex-col divide-y" style={{ borderColor: '#2A3140' }}>
             {r.usados.map(id => (
-              <div key={id} className="py-3 grid md:grid-cols-[1fr_auto_auto_auto] gap-3 md:items-center" style={{ borderColor: '#1F1F23' }}>
+              <div key={id} className="py-3 grid md:grid-cols-[1fr_auto_auto_auto] gap-3 md:items-center" style={{ borderColor: '#2A3140' }}>
                 <div className="text-text-primary">{nombre(id)}</div>
                 {[['sonido', 'Sonido'], ['facil', 'Facilidad'], ['cpu', 'Consumo (5 = ligero)']].map(([k, t]) => (
                   <div key={k}><div className="text-[11px] text-text-muted mb-1">{t}</div><Estrellas valor={r.calif[id]?.[k]} onChange={v => califica(id, k, v)} /></div>
@@ -121,7 +121,7 @@ function Cuestionario({ token, semana, contestada }) {
         <textarea className="campo" rows={2} value={r.cambio || ''} onChange={e => pon('cambio', e.target.value)} /></label>
 
       {cierre && (
-        <div className="flex flex-col gap-4 pt-2" style={{ borderTop: '1px solid #1F1F23' }}>
+        <div className="flex flex-col gap-4 pt-2" style={{ borderTop: '1px solid #2A3140' }}>
           <p className="section-label pt-4">Para cerrar la beta</p>
           <label><span className="etiqueta">¿Cuáles comprarías?</span>
             <input className="campo" value={r.compraria || ''} onChange={e => pon('compraria', e.target.value)} placeholder="Ej.: Reducción de ruido, EQ, Loudness" /></label>
@@ -133,7 +133,7 @@ function Cuestionario({ token, semana, contestada }) {
             <div className="flex flex-wrap gap-1">
               {[...Array(11).keys()].map(n => (
                 <button type="button" key={n} onClick={() => pon('recomienda', n)} className="w-8 h-8 rounded text-xs font-mono"
-                  style={r.recomienda === n ? { background: '#EEEBE5', color: '#0C0C0D' } : { border: '1px solid #2B2B30', color: '#8E8B85' }}>{n}</button>
+                  style={r.recomienda === n ? { background: '#EEEBE5', color: '#151922' } : { border: '1px solid #3A4254', color: '#9CA5B4' }}>{n}</button>
               ))}
             </div>
           </div>

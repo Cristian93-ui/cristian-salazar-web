@@ -44,7 +44,7 @@ export default function Plugins() {
         <div className="sticky top-16 md:top-[72px] z-20 -mx-5 px-5 md:mx-0 md:px-0 py-4 bg-bg/90 backdrop-blur-xl flex gap-2 overflow-x-auto">
           {[['Todos', total, '#EEEBE5'], ...categorias.map(c => [c.nombre, c.plugins.length, c.color])].map(([n, k, color]) => (
             <button key={n} onClick={() => setFiltro(n)} className="chip shrink-0 transition-colors"
-              style={filtro === n ? { background: '#EEEBE5', color: '#0C0C0D', borderColor: '#EEEBE5' } : undefined}>
+              style={filtro === n ? { background: '#EEEBE5', color: '#151922', borderColor: '#EEEBE5' } : undefined}>
               {n !== 'Todos' && <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />}{n}
               <span className="font-mono text-[10px] opacity-60">{k}</span>
             </button>
@@ -56,7 +56,7 @@ export default function Plugins() {
       </section>
 
       <section className="contenedor pb-24">
-        <Reveal className="panel p-8 md:p-14 flex flex-wrap items-center justify-between gap-8" style={{ background: 'radial-gradient(circle at 85% 0%, rgba(79,216,232,0.12), transparent 55%), #141416' }}>
+        <Reveal className="panel p-8 md:p-14 flex flex-wrap items-center justify-between gap-8" style={{ background: 'radial-gradient(circle at 85% 0%, rgba(79,216,232,0.12), transparent 55%), #1C2230' }}>
           <div>
             <h2 className="titulo-m">Los {total}, gratis por 30 días.</h2>
             <p className="text-text-muted mt-4 max-w-md">Pruébalos en tus sesiones reales y cuéntanos qué te parecen.</p>

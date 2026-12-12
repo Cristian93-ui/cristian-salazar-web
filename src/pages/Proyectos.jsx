@@ -17,7 +17,7 @@ export default function ProyectosPage() {
         <div className="flex gap-2 mb-10">
           {['Todos', 'Audio', 'Web', 'Estudio'].map(n => (
             <button key={n} onClick={() => setFiltro(n)} className="chip transition-colors"
-              style={filtro === n ? { background: '#EEEBE5', color: '#0C0C0D', borderColor: '#EEEBE5' } : undefined}>{n}</button>
+              style={filtro === n ? { background: '#EEEBE5', color: '#151922', borderColor: '#EEEBE5' } : undefined}>{n}</button>
           ))}
         </div>
 

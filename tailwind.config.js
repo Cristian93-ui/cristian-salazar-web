@@ -4,17 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        'bg':           '#0C0C0D',
-        'surface':      '#141416',
-        'elevated':     '#1B1B1E',
-        'border-dim':   '#1F1F23',
-        'border-base':  '#2B2B30',
+        'bg':           '#151922',
+        'surface':      '#1C2230',
+        'elevated':     '#242B3B',
+        'border-dim':   '#2A3140',
+        'border-base':  '#3A4254',
         'rec':          '#FF4D2E',
         'cyan-accent':  '#4FD8E8',
         'violet':       '#9B7BFF',
         'text-primary': '#EEEBE5',
-        'text-muted':   '#8E8B85',
-        'text-faint':   '#55534F',
+        'text-muted':   '#9CA5B4',
+        'text-faint':   '#667089',
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],

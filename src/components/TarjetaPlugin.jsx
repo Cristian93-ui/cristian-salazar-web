@@ -8,7 +8,7 @@ export default function TarjetaPlugin({ p, grande = false }) {
       style={{ '--c': p.color }}>
       <div className={`relative overflow-hidden ${grande ? 'aspect-[16/9]' : 'aspect-[16/10]'}`}>
         <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.06]"><Captura p={p} /></div>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, transparent 55%, rgba(20,20,22,0.95))' }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, transparent 72%, rgba(28,34,48,0.96))' }} />
         <div className="absolute inset-x-0 bottom-0 h-px opacity-0 group-hover:opacity-100 transition-opacity" style={{ background: p.color, boxShadow: `0 0 24px 2px ${p.color}` }} />
       </div>
       <div className="p-5 md:p-6">

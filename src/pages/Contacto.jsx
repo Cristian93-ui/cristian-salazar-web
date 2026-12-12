@@ -50,7 +50,7 @@ export default function ContactoPage() {
                 <div className="flex flex-wrap gap-2">
                   {opciones.map(o => (
                     <button type="button" key={o} onClick={() => setF(v => ({ ...v, servicio: v.servicio === o ? '' : o }))} className="chip transition-colors"
-                      style={f.servicio === o ? { background: '#EEEBE5', color: '#0C0C0D', borderColor: '#EEEBE5' } : undefined}>{o}</button>
+                      style={f.servicio === o ? { background: '#EEEBE5', color: '#151922', borderColor: '#EEEBE5' } : undefined}>{o}</button>
                   ))}
                 </div>
               </div>

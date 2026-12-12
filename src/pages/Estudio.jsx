@@ -51,7 +51,7 @@ export default function EstudioPage() {
               {['Enzo', 'Carlos', 'Cristina', 'Música'].map((n, i) => (
                 <div key={n} className="grid grid-cols-[70px_1fr] items-center gap-3">
                   <span className="text-xs text-text-muted">{n}</span>
-                  <div className="h-10 rounded-md bg-bg border border-border-dim overflow-hidden"><FormaDeOnda alto={40} color={i === 3 ? '#8E8B85' : '#EEEBE5'} /></div>
+                  <div className="h-10 rounded-md bg-bg border border-border-dim overflow-hidden"><FormaDeOnda alto={40} color={i === 3 ? '#9CA5B4' : '#EEEBE5'} /></div>
                 </div>
               ))}
             </div>

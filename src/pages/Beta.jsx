@@ -51,7 +51,7 @@ export default function Beta() {
           <ol className="mt-10 flex flex-col gap-5">
             {pasos.map(([t, x], i) => (
               <li key={t} className="flex gap-4">
-                <span className="font-mono text-sm w-8 h-8 shrink-0 rounded-full flex items-center justify-center" style={{ border: '1px solid #2B2B30', color: '#FF4D2E' }}>{i + 1}</span>
+                <span className="font-mono text-sm w-8 h-8 shrink-0 rounded-full flex items-center justify-center" style={{ border: '1px solid #3A4254', color: '#FF4D2E' }}>{i + 1}</span>
                 <div><div className="text-text-primary font-semibold">{t}</div><div className="text-text-muted text-sm mt-0.5">{x}</div></div>
               </li>
             ))}
@@ -91,7 +91,7 @@ export default function Beta() {
                 <div className="flex flex-wrap gap-2">
                   {DEDICA.map(x => (
                     <button type="button" key={x} onClick={() => alterna(x)} className="text-sm px-3 py-1.5 rounded-full transition-colors"
-                      style={d.dedica.includes(x) ? { background: 'rgba(238,235,229,0.1)', color: '#EEEBE5', border: '1px solid rgba(238,235,229,0.5)' } : { color: '#8E8B85', border: '1px solid #2B2B30' }}>
+                      style={d.dedica.includes(x) ? { background: 'rgba(238,235,229,0.1)', color: '#EEEBE5', border: '1px solid rgba(238,235,229,0.5)' } : { color: '#9CA5B4', border: '1px solid #3A4254' }}>
                       {x}
                     </button>
                   ))}

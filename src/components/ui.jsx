@@ -70,7 +70,7 @@ export function FormaDeOnda({ alto = 120, color = '#EEEBE5', acento = '#FF4D2E',
       for (let x = 0; x < ancho; x += paso) {
         const i = Math.floor((x + x0) / paso)
         const a = amp(i) * (mitad - 4)
-        ctx.fillStyle = x < cabezal ? color : '#3A3936'
+        ctx.fillStyle = x < cabezal ? color : '#465066'
         ctx.globalAlpha = x < cabezal ? 0.9 : 0.6
         ctx.fillRect(x, mitad - a, 2, Math.max(1, a * 2))
       }

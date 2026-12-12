@@ -163,7 +163,7 @@ export default function BetaPanel() {
               <table className="w-full text-sm">
                 <thead className="text-text-muted text-xs"><tr><th className="text-left py-2">Plugin</th><th>Respuestas</th><th>Sonido</th><th>Facilidad</th><th>Consumo</th></tr></thead>
                 <tbody>{resumen.map(r => (
-                  <tr key={r.id} style={{ borderTop: '1px solid #1F1F23' }}><td className="py-2 text-text-primary">{nombrePlugin(r.id)}</td>
+                  <tr key={r.id} style={{ borderTop: '1px solid #2A3140' }}><td className="py-2 text-text-primary">{nombrePlugin(r.id)}</td>
                     <td className="text-center text-text-muted">{r.n}</td>{['sonido', 'facil', 'cpu'].map(k => <td key={k} className="text-center font-mono" style={{ color: r[k] >= 4 ? '#6EE7A0' : r[k] >= 3 ? '#F7C948' : '#FF8A65' }}>{r[k].toFixed(1)}</td>)}</tr>
                 ))}</tbody>
               </table>
