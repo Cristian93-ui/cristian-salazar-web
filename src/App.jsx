@@ -10,6 +10,7 @@ import ContactoPage from './pages/Contacto'
 import ProyectosPage from './pages/Proyectos'
 import NotFound   from './pages/NotFound'
 import PluginsPage from './pages/Plugins'
+import PluginDetalle from './pages/PluginDetalle'
 import BetaPage   from './pages/Beta'
 import BetaMia    from './pages/BetaMia'
 import BetaPanel  from './pages/BetaPanel'
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/contacto"   element={<ContactoPage />} />
           <Route path="/proyectos"  element={<ProyectosPage />} />
           <Route path="/plugins"    element={<PluginsPage />} />
+          <Route path="/plugins/:slug" element={<PluginDetalle />} />
           <Route path="/beta"       element={<BetaPage />} />
           <Route path="/beta/mia"   element={<BetaMia />} />
           <Route path="/beta/panel" element={<BetaPanel />} />

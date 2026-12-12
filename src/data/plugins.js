@@ -1,5 +1,7 @@
 // Plugins de AVC Suite que entran en la beta (los de doblaje se quedan fuera por ahora).
 // id = nombre interno del producto (igual que en la licencia y en el cuestionario).
+import { detalles } from './detalles'
+
 export const categorias = [
   {
     nombre: 'Limpieza y restauración',
@@ -55,7 +57,7 @@ export const categorias = [
       { id: 'prismarayon', nombre: 'Glitch', desc: 'Glitch de CD rayado y cinta que se traba.' },
       { id: 'prismacampana', nombre: 'Resonador', desc: 'Cualquier sonido, afinado en las notas que tocas.' },
       { id: 'prismaquimera', nombre: 'Voces de criatura', desc: 'Monstruos, robots y criaturas a partir de una voz.' },
-      { id: 'prismaforja', nombre: 'Amplificador de guitarra', desc: 'Amplis, pedales y gabinetes con modelos NAM.' },
+      { id: 'prismaforja', nombre: 'Amplificador de guitarra', desc: 'Pedalera completa: pedales, amplis y gabinetes.' },
       { id: 'prismapisada', nombre: 'Pasos de foley', desc: 'Pasos que se tocan con un teclado MIDI.' },
     ],
   },
@@ -74,5 +76,13 @@ export const categorias = [
   },
 ]
 
-export const todos = categorias.flatMap(c => c.plugins.map(p => ({ ...p, categoria: c.nombre, color: c.color })))
+// Capturas: src/assets/plugins/<slug>.jpg (si falta alguna, la tarjeta dibuja un fondo propio).
+const capturas = import.meta.glob('../assets/plugins/*.jpg', { eager: true, import: 'default' })
+const slugDe = id => id.replace('prisma', '')
+
+export const todos = categorias.flatMap(c => c.plugins.map(p => ({
+  ...p, ...detalles[p.id], slug: slugDe(p.id), categoria: c.nombre, color: c.color,
+  img: capturas[`../assets/plugins/${slugDe(p.id)}.jpg`] || null,
+})))
+export const porSlug = slug => todos.find(p => p.slug === slug)
 export const total = todos.length
