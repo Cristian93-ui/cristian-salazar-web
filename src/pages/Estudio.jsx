@@ -49,7 +49,7 @@ export default function EstudioPage() {
             <h1
               className="animate-fade-up-d1"
               style={{
-                fontFamily: "'Bebas Neue', Impact, sans-serif",
+                fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
                 fontSize: 'clamp(56px, 9vw, 110px)',
                 lineHeight: 0.92,
                 color: 'white',
@@ -66,7 +66,7 @@ export default function EstudioPage() {
                 target="_blank"
                 rel="noreferrer"
                 className="btn-primary"
-                style={{ background: '#F59E0B', color: '#080810' }}
+                style={{ background: '#F59E0B', color: '#07090E' }}
               >
                 Cotizar producción <ArrowRight size={16} />
               </a>
@@ -82,7 +82,7 @@ export default function EstudioPage() {
         <p className="section-label mb-3">Servicios</p>
         <h2
           className="text-white mb-12"
-          style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(32px, 4.5vw, 56px)', lineHeight: 1 }}
+          style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(32px, 4.5vw, 56px)', lineHeight: 1 }}
         >
           Sonido, imagen y <span className="text-grad-amber">estrategia</span>
         </h2>
@@ -107,7 +107,7 @@ export default function EstudioPage() {
       </section>
 
       {/* ── CASO INCORRECTO ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div className="max-w-7xl mx-auto px-6 py-24">
           <p className="section-label mb-3">Proyecto destacado</p>
           <div className="grid md:grid-cols-2 gap-10 items-center">
@@ -115,7 +115,7 @@ export default function EstudioPage() {
               <div className="badge badge-amber mb-4">Podcast en activo</div>
               <h2
                 className="text-white mb-4"
-                style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 0.95 }}
+                style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 0.95 }}
               >
                 Incorrecto
               </h2>
@@ -152,7 +152,7 @@ export default function EstudioPage() {
       </section>
 
       {/* ── ALIANZA FREEMIUM ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div className="max-w-7xl mx-auto px-6 py-24">
           <div
             className="rounded-2xl p-10 md:p-14"
@@ -164,7 +164,7 @@ export default function EstudioPage() {
                 <img src={logoFreemium} alt="Freemium Studio" className="h-8 w-auto mb-5 opacity-80" />
                 <h2
                   className="text-white mb-4"
-                  style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(28px, 4vw, 48px)', lineHeight: 1 }}
+                  style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(28px, 4vw, 48px)', lineHeight: 1 }}
                 >
                   El equipo completo
                 </h2>
@@ -177,7 +177,7 @@ export default function EstudioPage() {
                   <div
                     key={s}
                     className="rounded-xl p-4 text-sm font-medium"
-                    style={{ background: 'rgba(245,158,11,0.06)', border: '0.5px solid rgba(245,158,11,0.12)', color: '#F1F0FF' }}
+                    style={{ background: 'rgba(245,158,11,0.06)', border: '0.5px solid rgba(245,158,11,0.12)', color: '#E6EDF3' }}
                   >
                     {s}
                   </div>
@@ -189,11 +189,11 @@ export default function EstudioPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div className="max-w-7xl mx-auto px-6 py-24 text-center">
           <h2
             className="text-white mb-6"
-            style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 'clamp(36px, 6vw, 72px)', lineHeight: 0.95 }}
+            style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontSize: 'clamp(36px, 6vw, 72px)', lineHeight: 0.95 }}
           >
             ¿Arrancamos tu <span className="text-grad-amber">podcast</span>?
           </h2>
@@ -205,7 +205,7 @@ export default function EstudioPage() {
             target="_blank"
             rel="noreferrer"
             className="btn-primary text-lg px-8 py-4"
-            style={{ background: '#F59E0B', color: '#080810' }}
+            style={{ background: '#F59E0B', color: '#07090E' }}
           >
             Hablemos <ArrowRight size={18} />
           </a>

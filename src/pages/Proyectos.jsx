@@ -29,16 +29,16 @@ function ProjectCard({ p, i }) {
             style={{ filter: 'brightness(0.85)' }} />
         ) : p.isDubpilot ? (
           <div className="w-full h-full flex flex-col items-center justify-center gap-3"
-            style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.15), rgba(34,211,238,0.08))' }}>
-            <Lock size={28} style={{ color: '#8B5CF6', opacity: 0.5 }} />
+            style={{ background: 'linear-gradient(135deg, rgba(155,123,255,0.15), rgba(79,216,232,0.08))' }}>
+            <Lock size={28} style={{ color: '#9B7BFF', opacity: 0.5 }} />
             <div className="text-center px-4">
-              <div className="font-mono font-bold text-lg" style={{ color: '#8B5CF6' }}>dubpilot</div>
+              <div className="font-mono font-bold text-lg" style={{ color: '#9B7BFF' }}>dubpilot</div>
               <div className="text-text-faint text-xs mt-1">Vista previa no disponible</div>
             </div>
           </div>
         ) : (
           <div className="w-full h-full flex items-center justify-center"
-            style={{ background: `linear-gradient(135deg, ${p.color}12, rgba(8,8,16,0.9))`, border: `0.5px dashed ${p.color}25` }}>
+            style={{ background: `linear-gradient(135deg, ${p.color}12, rgba(7,9,14,0.9))`, border: `0.5px dashed ${p.color}25` }}>
             <span className="font-mono text-xs" style={{ color: p.color + '70' }}>{p.title}</span>
           </div>
         )}
@@ -51,7 +51,7 @@ function ProjectCard({ p, i }) {
         {p.url && (
           <a href={p.url} target="_blank" rel="noreferrer"
             className="absolute top-3 right-3 w-8 h-8 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-            style={{ background: 'rgba(8,8,16,0.8)', backdropFilter: 'blur(8px)', color: '#F1F0FF' }}>
+            style={{ background: 'rgba(7,9,14,0.8)', backdropFilter: 'blur(8px)', color: '#E6EDF3' }}>
             <ExternalLink size={13} />
           </a>
         )}
@@ -63,19 +63,19 @@ function ProjectCard({ p, i }) {
           <h3 className="text-text-primary font-semibold text-base leading-snug">{p.title}</h3>
           {p.isDubpilot && (
             <div className="flex items-center gap-1 px-2 py-1 rounded-lg shrink-0"
-              style={{ background: 'rgba(139,92,246,0.1)', border: '0.5px solid rgba(139,92,246,0.25)' }}>
-              <Crown size={10} style={{ color: '#A78BFA' }} />
-              <span className="text-xs font-mono" style={{ color: '#A78BFA' }}>CEO</span>
+              style={{ background: 'rgba(155,123,255,0.1)', border: '0.5px solid rgba(155,123,255,0.25)' }}>
+              <Crown size={10} style={{ color: '#B8A2FF' }} />
+              <span className="text-xs font-mono" style={{ color: '#B8A2FF' }}>CEO</span>
             </div>
           )}
         </div>
         <p className="text-text-muted text-sm leading-relaxed flex-1">{p.desc}</p>
         {p.isDubpilot && (
           <div className="p-3 rounded-xl text-sm"
-            style={{ background: 'rgba(139,92,246,0.06)', border: '0.5px solid rgba(139,92,246,0.2)' }}>
+            style={{ background: 'rgba(155,123,255,0.06)', border: '0.5px solid rgba(155,123,255,0.2)' }}>
             <div className="flex items-center gap-2 mb-1">
-              <Lock size={12} style={{ color: '#A78BFA' }} />
-              <span className="font-medium text-xs" style={{ color: '#A78BFA' }}>Próximo lanzamiento</span>
+              <Lock size={12} style={{ color: '#B8A2FF' }} />
+              <span className="font-medium text-xs" style={{ color: '#B8A2FF' }}>Próximo lanzamiento</span>
             </div>
             <p className="text-text-muted text-xs leading-relaxed">SaaS en desarrollo. Actualmente en fase privada. Cristian es CEO y cofundador.</p>
           </div>
@@ -97,7 +97,7 @@ const projects = [
     screenshot: loyalImg,
     desc: 'Sitio web dark cinematic para empresa de transporte ejecutivo de lujo en CDMX. Desplegado en Cloudflare Workers.',
     tags: ['React', 'Cloudflare Workers', 'Dark Cinematic'],
-    color: '#8B5CF6',
+    color: '#9B7BFF',
   },
   {
     title: 'Manu Moreno',
@@ -107,7 +107,7 @@ const projects = [
     screenshot: manuImg,
     desc: 'Plataforma de cursos online para el compositor ganador del Latin Grammy Manu Moreno.',
     tags: ['React', 'Vite', 'Stripe', 'Supabase'],
-    color: '#22D3EE',
+    color: '#4FD8E8',
   },
   {
     title: 'Orden Seguridad Privada',
@@ -128,7 +128,7 @@ const projects = [
     isDubpilot: true,
     desc: 'Plataforma SaaS de gestión de doblaje con módulo de llamados a actores por WhatsApp con IA. Cristian es CEO y cofundador. Actualmente en desarrollo privado — aún no sale a venta.',
     tags: ['Next.js', 'Supabase', 'Claude API', 'WhatsApp API', 'CEO'],
-    color: '#8B5CF6',
+    color: '#9B7BFF',
   },
   {
     title: 'Incorrecto Podcast',
@@ -149,13 +149,13 @@ export default function ProyectosPage() {
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(139,92,246,0.08) 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(155,123,255,0.08) 0%, transparent 70%)' }} />
 
         <div className="relative max-w-7xl mx-auto px-6">
           <div ref={heroRef} className="reveal max-w-2xl mb-16">
             <p className="section-label mb-3">Portfolio completo</p>
             <h1 className="text-white" style={{
-              fontFamily: "'Bebas Neue', Impact, sans-serif",
+              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
               fontSize: 'clamp(52px, 8vw, 96px)', lineHeight: 0.95
             }}>
               Proyectos <span className="text-grad">reales</span>,<br />

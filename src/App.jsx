@@ -9,10 +9,14 @@ import EstudioPage from './pages/Estudio'
 import ContactoPage from './pages/Contacto'
 import ProyectosPage from './pages/Proyectos'
 import NotFound   from './pages/NotFound'
+import PluginsPage from './pages/Plugins'
+import BetaPage   from './pages/Beta'
+import BetaMia    from './pages/BetaMia'
+import BetaPanel  from './pages/BetaPanel'
 
 function Layout({ children }) {
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#080810' }}>
+    <div className="min-h-screen flex flex-col" >
       <ScrollToTop />
       <Navbar />
       <div className="flex-1">{children}</div>
@@ -32,6 +36,10 @@ export default function App() {
           <Route path="/estudio"    element={<EstudioPage />} />
           <Route path="/contacto"   element={<ContactoPage />} />
           <Route path="/proyectos"  element={<ProyectosPage />} />
+          <Route path="/plugins"    element={<PluginsPage />} />
+          <Route path="/beta"       element={<BetaPage />} />
+          <Route path="/beta/mia"   element={<BetaMia />} />
+          <Route path="/beta/panel" element={<BetaPanel />} />
           <Route path="*"           element={<NotFound />} />
         </Routes>
       </Layout>

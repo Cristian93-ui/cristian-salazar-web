@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 
@@ -54,32 +54,32 @@
   }
 
   body {
-    background-color: #080810;
-    color: #F1F0FF;
+    background-color: #07090E;
+    color: #E6EDF3;
     font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(139, 92, 246, 0.35);
+    background: rgba(155,123,255, 0.35);
     color: #fff;
   }
 
   ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #080810; }
-  ::-webkit-scrollbar-thumb { background: #252340; border-radius: 3px; }
+  ::-webkit-scrollbar-track { background: #07090E; }
+  ::-webkit-scrollbar-thumb { background: #26303F; border-radius: 3px; }
 }
 
 @layer components {
   /* ── Texto con gradiente ── */
   .text-grad {
-    background: linear-gradient(160deg, #FFFFFF 0%, #C4B5FD 60%, #8B5CF6 100%);
+    background: linear-gradient(160deg, #FFFFFF 0%, #CFC2FF 60%, #9B7BFF 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .text-grad-cyan {
-    background: linear-gradient(90deg, #22D3EE, #8B5CF6);
+    background: linear-gradient(90deg, #4FD8E8, #9B7BFF);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -93,43 +93,43 @@
 
   /* ── Tipografía display ── */
   .font-hero {
-    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     font-size: clamp(64px, 10vw, 120px);
     line-height: 0.95;
     letter-spacing: -0.01em;
   }
   .font-world {
-    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     font-size: clamp(48px, 7vw, 88px);
     line-height: 0.95;
   }
   .font-section {
-    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     font-size: clamp(36px, 5vw, 60px);
     line-height: 1;
   }
 
   /* ── Glassmorphism card ── */
   .glass-card {
-    background: rgba(14, 13, 26, 0.7);
+    background: rgba(17,23,34, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 0.5px solid #252340;
+    border: 0.5px solid #26303F;
     border-radius: 16px;
     transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
   }
   .glass-card:hover {
-    border-color: rgba(139, 92, 246, 0.5);
-    box-shadow: 0 0 32px rgba(139, 92, 246, 0.15);
+    border-color: rgba(155,123,255, 0.5);
+    box-shadow: 0 0 32px rgba(155,123,255, 0.15);
     transform: translateY(-3px);
   }
 
   /* ── Glow card (world cards del home) ── */
   .world-card {
-    background: rgba(14, 13, 26, 0.6);
+    background: rgba(17,23,34, 0.6);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 0.5px solid #252340;
+    border: 0.5px solid #26303F;
     border-radius: 20px;
     transition: all 0.4s cubic-bezier(0.2, 0.6, 0.2, 1);
     cursor: pointer;
@@ -144,16 +144,16 @@
     opacity: 0;
     transition: opacity 0.4s ease;
   }
-  .world-card.audio::before  { background: radial-gradient(ellipse at top left, rgba(34,211,238,0.08), transparent 60%); }
-  .world-card.digital::before { background: radial-gradient(ellipse at top left, rgba(139,92,246,0.10), transparent 60%); }
+  .world-card.audio::before  { background: radial-gradient(ellipse at top left, rgba(79,216,232,0.08), transparent 60%); }
+  .world-card.digital::before { background: radial-gradient(ellipse at top left, rgba(155,123,255,0.10), transparent 60%); }
   .world-card.estudio::before { background: radial-gradient(ellipse at top left, rgba(245,158,11,0.08), transparent 60%); }
   .world-card:hover::before { opacity: 1; }
   .world-card:hover {
     transform: translateY(-6px) scale(1.01);
     box-shadow: 0 24px 48px rgba(0,0,0,0.4);
   }
-  .world-card.audio:hover   { border-color: rgba(34,211,238,0.4); box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 40px rgba(34,211,238,0.1); }
-  .world-card.digital:hover { border-color: rgba(139,92,246,0.4); box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 40px rgba(139,92,246,0.1); }
+  .world-card.audio:hover   { border-color: rgba(79,216,232,0.4); box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 40px rgba(79,216,232,0.1); }
+  .world-card.digital:hover { border-color: rgba(155,123,255,0.4); box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 40px rgba(155,123,255,0.1); }
   .world-card.estudio:hover { border-color: rgba(245,158,11,0.4); box-shadow: 0 24px 48px rgba(0,0,0,0.4), 0 0 40px rgba(245,158,11,0.1); }
 
   /* ── Botones ── */
@@ -162,8 +162,8 @@
     align-items: center;
     gap: 10px;
     padding: 14px 28px;
-    background: #8B5CF6;
-    color: #080810;
+    background: #9B7BFF;
+    color: #07090E;
     font-weight: 700;
     font-size: 15px;
     border-radius: 10px;
@@ -173,9 +173,9 @@
     text-decoration: none;
   }
   .btn-primary:hover {
-    background: #A78BFA;
+    background: #B8A2FF;
     transform: scale(1.02);
-    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.35);
+    box-shadow: 0 8px 32px rgba(155,123,255, 0.35);
   }
 
   .btn-secondary {
@@ -184,18 +184,18 @@
     gap: 10px;
     padding: 13px 26px;
     background: transparent;
-    color: #A78BFA;
+    color: #B8A2FF;
     font-weight: 600;
     font-size: 15px;
     border-radius: 10px;
-    border: 0.5px solid rgba(139, 92, 246, 0.5);
+    border: 0.5px solid rgba(155,123,255, 0.5);
     transition: all 0.2s ease;
     cursor: pointer;
     text-decoration: none;
   }
   .btn-secondary:hover {
-    background: rgba(139, 92, 246, 0.08);
-    border-color: #8B5CF6;
+    background: rgba(155,123,255, 0.08);
+    border-color: #9B7BFF;
     transform: scale(1.02);
   }
 
@@ -205,18 +205,18 @@
     gap: 8px;
     padding: 10px 20px;
     background: transparent;
-    color: #6B68A0;
+    color: #8693A1;
     font-weight: 500;
     font-size: 14px;
     border-radius: 8px;
-    border: 0.5px solid #252340;
+    border: 0.5px solid #26303F;
     transition: all 0.2s ease;
     cursor: pointer;
     text-decoration: none;
   }
   .btn-ghost:hover {
-    color: #F1F0FF;
-    border-color: #3D3B5C;
+    color: #E6EDF3;
+    border-color: #3A4656;
     background: rgba(255,255,255,0.03);
   }
 
@@ -226,17 +226,17 @@
     align-items: center;
     gap: 6px;
     padding: 5px 12px;
-    background: rgba(139, 92, 246, 0.1);
-    color: #A78BFA;
+    background: rgba(155,123,255, 0.1);
+    color: #B8A2FF;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     border-radius: 999px;
   }
-  .badge-cyan   { background: rgba(34,211,238,0.1);  color: #22D3EE; }
+  .badge-cyan   { background: rgba(79,216,232,0.1);  color: #4FD8E8; }
   .badge-amber  { background: rgba(245,158,11,0.1);  color: #F59E0B; }
-  .badge-muted  { background: rgba(255,255,255,0.04); color: #6B68A0; border: 0.5px solid #252340; }
+  .badge-muted  { background: rgba(255,255,255,0.04); color: #8693A1; border: 0.5px solid #26303F; }
 
   /* ── Section label ── */
   .section-label {
@@ -245,21 +245,21 @@
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #6B68A0;
+    color: #8693A1;
   }
 
   /* ── Grid de fondo ── */
   .grid-bg {
     background-image:
-      linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px);
+      linear-gradient(rgba(155,123,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(155,123,255,0.04) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
   /* ── Divider ── */
   .divider {
     height: 0.5px;
-    background: linear-gradient(90deg, transparent, #252340, transparent);
+    background: linear-gradient(90deg, transparent, #26303F, transparent);
   }
 
   /* ── Nav link ── */
@@ -267,14 +267,14 @@
     position: relative;
     font-size: 14px;
     font-weight: 500;
-    color: #6B68A0;
+    color: #8693A1;
     padding: 6px 10px;
     border-radius: 6px;
     transition: color 0.2s ease, background 0.2s ease;
     text-decoration: none;
   }
-  .nav-link:hover { color: #F1F0FF; }
-  .nav-link.active { color: #A78BFA; }
+  .nav-link:hover { color: #E6EDF3; }
+  .nav-link.active { color: #B8A2FF; }
 
   /* ── Waveform icon decorativo ── */
   .waveform-bars {
@@ -314,3 +314,38 @@
     filter: grayscale(0%) brightness(1);
   }
 }
+
+/* ── Rediseño (dic 2026): estética de consola, igual que los plugins AVC ── */
+[style*="Barlow Condensed"], .font-hero, .font-world, .font-section {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(79,216,232,0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(155,123,255,0.05), transparent 60%),
+    #07090E;
+}
+.btn-primary { background: #4FD8E8; color: #05070B; }
+.btn-primary:hover { background: #8DE9F2; box-shadow: 0 8px 32px rgba(79,216,232,0.3); }
+.btn-secondary { color: #E6EDF3; border-color: #3A4656; }
+.btn-secondary:hover { border-color: #4FD8E8; background: rgba(79,216,232,0.06); }
+.badge { background: rgba(79,216,232,0.08); color: #4FD8E8; }
+.nav-link.active { color: #4FD8E8; }
+.panel {
+  background: linear-gradient(180deg, #121a2a 0%, #111722 40%);
+  border: 1px solid #26303F;
+  border-radius: 14px;
+}
+.meter {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, #4FD8E8 0%, #6ee7a0 55%, #f7c948 80%, #ff6b6b 100%);
+}
+.campo {
+  width: 100%; background: #07090E; border: 1px solid #26303F; border-radius: 10px;
+  padding: 12px 14px; color: #E6EDF3; font-size: 15px; outline: none; transition: border-color .2s;
+}
+.campo:focus { border-color: #4FD8E8; }
+.campo::placeholder { color: #4b5867; }
+.etiqueta { display:block; font-size: 12px; color: #8693A1; margin-bottom: 6px; font-weight: 600; letter-spacing: .02em; }

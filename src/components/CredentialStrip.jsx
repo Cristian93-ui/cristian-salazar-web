@@ -20,9 +20,9 @@ export default function CredentialStrip() {
     <div className="relative overflow-hidden py-12">
       {/* fade edges */}
       <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, #080810, transparent)' }} />
+        style={{ background: 'linear-gradient(90deg, #07090E, transparent)' }} />
       <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(-90deg, #080810, transparent)' }} />
+        style={{ background: 'linear-gradient(-90deg, #07090E, transparent)' }} />
 
       <div className="flex animate-scroll-left" style={{ width: 'max-content' }}>
         {logos.map((l, i) => (

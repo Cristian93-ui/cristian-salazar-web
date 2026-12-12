@@ -24,19 +24,19 @@ function GmailFlow() {
   }, [])
 
   const emails = [
-    { from: 'cliente@empresa.com', subject: 'Consulta sobre precios', time: '10:24', tag: 'Lead', tagColor: '#8B5CF6' },
-    { from: 'info@proveedor.mx',   subject: 'Factura #4521 adjunta',  time: '09:15', tag: 'Factura', tagColor: '#22D3EE' },
+    { from: 'cliente@empresa.com', subject: 'Consulta sobre precios', time: '10:24', tag: 'Lead', tagColor: '#9B7BFF' },
+    { from: 'info@proveedor.mx',   subject: 'Factura #4521 adjunta',  time: '09:15', tag: 'Factura', tagColor: '#4FD8E8' },
     { from: 'soporte@saas.io',     subject: 'Tu suscripción expira',  time: '08:50', tag: 'Alerta', tagColor: '#F59E0B' },
   ]
 
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #252340', background: '#0A0914' }}>
+    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #26303F', background: '#0B0F17' }}>
       {/* Browser bar */}
-      <div className="flex items-center gap-2 px-4 py-3" style={{ background: '#0E0D1A', borderBottom: '0.5px solid #1A1830' }}>
+      <div className="flex items-center gap-2 px-4 py-3" style={{ background: '#111722', borderBottom: '0.5px solid #1E2730' }}>
         <span className="w-3 h-3 rounded-full" style={{ background: '#FF5F57' }} />
         <span className="w-3 h-3 rounded-full" style={{ background: '#FEBC2E' }} />
         <span className="w-3 h-3 rounded-full" style={{ background: '#28C840' }} />
-        <div className="flex-1 mx-3 rounded-md px-3 py-1 text-xs font-mono text-text-faint" style={{ background: 'rgba(255,255,255,0.04)', border: '0.5px solid #1A1830' }}>
+        <div className="flex-1 mx-3 rounded-md px-3 py-1 text-xs font-mono text-text-faint" style={{ background: 'rgba(255,255,255,0.04)', border: '0.5px solid #1E2730' }}>
           mail.google.com
         </div>
       </div>
@@ -52,12 +52,12 @@ function GmailFlow() {
         {emails.map((e, i) => (
           <div key={i} className={`flex items-start gap-3 p-3 rounded-lg mb-2 transition-all duration-500 ${step === i ? 'ring-1' : ''}`}
             style={{
-              background: step === i ? 'rgba(139,92,246,0.06)' : 'rgba(255,255,255,0.02)',
-              ringColor: '#8B5CF6',
-              border: `0.5px solid ${step === i ? 'rgba(139,92,246,0.3)' : '#1A1830'}`,
+              background: step === i ? 'rgba(155,123,255,0.06)' : 'rgba(255,255,255,0.02)',
+              ringColor: '#9B7BFF',
+              border: `0.5px solid ${step === i ? 'rgba(155,123,255,0.3)' : '#1E2730'}`,
             }}>
             <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-              style={{ background: 'rgba(139,92,246,0.15)', color: '#A78BFA' }}>
+              style={{ background: 'rgba(155,123,255,0.15)', color: '#B8A2FF' }}>
               {e.from[0].toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">
@@ -73,10 +73,10 @@ function GmailFlow() {
         ))}
         {/* Respuesta automática */}
         {step >= 2 && (
-          <div className="mt-3 p-3 rounded-lg" style={{ background: 'rgba(139,92,246,0.06)', border: '0.5px solid rgba(139,92,246,0.2)' }}>
+          <div className="mt-3 p-3 rounded-lg" style={{ background: 'rgba(155,123,255,0.06)', border: '0.5px solid rgba(155,123,255,0.2)' }}>
             <div className="flex items-center gap-2 mb-2">
-              <Zap size={12} style={{ color: '#8B5CF6' }} />
-              <span className="text-xs font-mono" style={{ color: '#8B5CF6' }}>n8n — respuesta automática enviada</span>
+              <Zap size={12} style={{ color: '#9B7BFF' }} />
+              <span className="text-xs font-mono" style={{ color: '#9B7BFF' }}>n8n — respuesta automática enviada</span>
             </div>
             <p className="text-text-muted text-xs">Hola, gracias por contactarnos. En breve un asesor te dará seguimiento...</p>
           </div>
@@ -105,9 +105,9 @@ function WhatsAppFlow() {
   ]
 
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #252340', background: '#0A0914' }}>
+    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #26303F', background: '#0B0F17' }}>
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3" style={{ background: '#0E0D1A', borderBottom: '0.5px solid #1A1830' }}>
+      <div className="flex items-center gap-3 px-4 py-3" style={{ background: '#111722', borderBottom: '0.5px solid #1E2730' }}>
         <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#25D366' }}>
           <MessageCircle size={14} color="white" />
         </div>
@@ -127,7 +127,7 @@ function WhatsAppFlow() {
             <div className="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-relaxed"
               style={{
                 background: m.from === 'user' ? '#25D366' : 'rgba(255,255,255,0.06)',
-                color: m.from === 'user' ? 'white' : '#F1F0FF',
+                color: m.from === 'user' ? 'white' : '#E6EDF3',
                 borderRadius: m.from === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
               }}>
               {m.text}
@@ -148,16 +148,16 @@ function CRMFlow() {
   }, [])
 
   const stages = [
-    { label: 'Nuevo lead', count: 5, color: '#6B68A0' },
-    { label: 'Calificado', count: 3, color: '#8B5CF6' },
-    { label: 'Propuesta', count: 2, color: '#22D3EE' },
+    { label: 'Nuevo lead', count: 5, color: '#8693A1' },
+    { label: 'Calificado', count: 3, color: '#9B7BFF' },
+    { label: 'Propuesta', count: 2, color: '#4FD8E8' },
     { label: 'Cerrado',   count: 4, color: '#22C55E' },
   ]
   const leads = ['Ana García', 'Tech Solutions', 'Startup MX', 'Carlos López', 'Diseño Pro']
 
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #252340', background: '#0A0914' }}>
-      <div className="flex items-center justify-between px-4 py-3" style={{ background: '#0E0D1A', borderBottom: '0.5px solid #1A1830' }}>
+    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #26303F', background: '#0B0F17' }}>
+      <div className="flex items-center justify-between px-4 py-3" style={{ background: '#111722', borderBottom: '0.5px solid #1E2730' }}>
         <span className="text-text-muted text-xs font-mono">CRM PIPELINE</span>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-accent animate-pulse-dot" />
@@ -168,7 +168,7 @@ function CRMFlow() {
         <div className="grid grid-cols-4 gap-2 mb-4">
           {stages.map((s, i) => (
             <div key={i} className={`rounded-lg p-2 text-center transition-all duration-500 ${active === i ? 'ring-1' : ''}`}
-              style={{ background: active === i ? s.color + '18' : 'rgba(255,255,255,0.02)', border: `0.5px solid ${active === i ? s.color + '50' : '#1A1830'}` }}>
+              style={{ background: active === i ? s.color + '18' : 'rgba(255,255,255,0.02)', border: `0.5px solid ${active === i ? s.color + '50' : '#1E2730'}` }}>
               <div className="font-mono font-bold text-lg" style={{ color: s.color }}>{s.count}</div>
               <div className="text-text-faint text-xs mt-0.5 leading-tight">{s.label}</div>
             </div>
@@ -178,7 +178,7 @@ function CRMFlow() {
         <div className="space-y-1.5">
           {leads.slice(0, 4).map((name, i) => (
             <div key={i} className="flex items-center justify-between px-3 py-2 rounded-lg"
-              style={{ background: 'rgba(255,255,255,0.025)', border: '0.5px solid #1A1830' }}>
+              style={{ background: 'rgba(255,255,255,0.025)', border: '0.5px solid #1E2730' }}>
               <div className="flex items-center gap-2">
                 <div className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold"
                   style={{ background: stages[i % 4].color + '25', color: stages[i % 4].color }}>
@@ -211,8 +211,8 @@ function EcommerceFlow() {
   }, [])
 
   return (
-    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #252340', background: '#0A0914' }}>
-      <div className="flex items-center justify-between px-4 py-3" style={{ background: '#0E0D1A', borderBottom: '0.5px solid #1A1830' }}>
+    <div className="rounded-2xl overflow-hidden" style={{ border: '0.5px solid #26303F', background: '#0B0F17' }}>
+      <div className="flex items-center justify-between px-4 py-3" style={{ background: '#111722', borderBottom: '0.5px solid #1E2730' }}>
         <span className="text-text-muted text-xs font-mono">CARRITO ABANDONADO · RECOVERY</span>
         <span className="badge text-xs" style={{ background: 'rgba(245,158,11,0.1)', color: '#F59E0B', fontSize: 9 }}>automático</span>
       </div>
@@ -232,16 +232,16 @@ function EcommerceFlow() {
         {[
           { label: '+30 min → Email recordatorio enviado', color: '#F59E0B', done: phase >= 1 },
           { label: '+2h → WhatsApp con descuento 10%',   color: '#25D366', done: phase >= 2 },
-          { label: '+24h → Email final: "últimas unidades"', color: '#22D3EE', done: phase >= 3 },
+          { label: '+24h → Email final: "últimas unidades"', color: '#4FD8E8', done: phase >= 3 },
           { label: '✅ Compra completada — flujo cerrado', color: '#22C55E', done: phase >= 4 },
         ].map((a, i) => (
           <div key={i} className="flex items-center gap-3 mb-2">
             <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition-all duration-500"
-              style={{ background: a.done ? a.color + '25' : 'rgba(255,255,255,0.04)', border: `1px solid ${a.done ? a.color : '#252340'}` }}>
+              style={{ background: a.done ? a.color + '25' : 'rgba(255,255,255,0.04)', border: `1px solid ${a.done ? a.color : '#26303F'}` }}>
               {a.done && <Check size={8} style={{ color: a.color }} />}
             </div>
             <span className="text-xs transition-colors duration-500"
-              style={{ color: a.done ? '#F1F0FF' : '#3D3B5C' }}>
+              style={{ color: a.done ? '#E6EDF3' : '#3A4656' }}>
               {a.label}
             </span>
           </div>
@@ -255,9 +255,9 @@ function EcommerceFlow() {
 }
 
 const automations = [
-  { icon: <Mail size={20} />,          title: 'Respuestas automáticas de email', sub: 'Gmail + n8n', ui: <GmailFlow />,      color: '#8B5CF6', desc: 'Clasifica, etiqueta y responde correos automáticamente según el remitente y asunto. Ideal para soporte y consultas.' },
+  { icon: <Mail size={20} />,          title: 'Respuestas automáticas de email', sub: 'Gmail + n8n', ui: <GmailFlow />,      color: '#9B7BFF', desc: 'Clasifica, etiqueta y responde correos automáticamente según el remitente y asunto. Ideal para soporte y consultas.' },
   { icon: <MessageCircle size={20} />, title: 'Bot de ventas en WhatsApp',       sub: 'WhatsApp + IA', ui: <WhatsAppFlow />, color: '#25D366', desc: 'Responde consultas, califica prospectos y agenda citas en WhatsApp 24/7. Sin operador humano para las consultas frecuentes.' },
-  { icon: <Users size={20} />,         title: 'CRM con seguimiento automático',  sub: 'n8n + Notion', ui: <CRMFlow />,      color: '#22D3EE', desc: 'Mueve leads entre etapas, notifica al equipo por Slack/email y registra cada interacción en tu CRM automáticamente.' },
+  { icon: <Users size={20} />,         title: 'CRM con seguimiento automático',  sub: 'n8n + Notion', ui: <CRMFlow />,      color: '#4FD8E8', desc: 'Mueve leads entre etapas, notifica al equipo por Slack/email y registra cada interacción en tu CRM automáticamente.' },
   { icon: <ShoppingCart size={20} />,  title: 'Recovery de carritos abandonados',sub: 'Tienda + n8n',  ui: <EcommerceFlow />,color: '#F59E0B', desc: 'Detecta abandonos, envía recordatorios por email y WhatsApp con descuento progresivo. Recupera entre 15-30% de ventas perdidas.' },
 ]
 
@@ -269,8 +269,8 @@ const services = [
 ]
 
 const projects = [
-  { title: 'Loyal Transportation', type: 'Landing Page',       url: 'https://loyal-transportation.com', desc: 'Sitio dark cinematic para transporte ejecutivo de lujo en CDMX.', tags: ['React', 'Cloudflare Workers'], color: '#8B5CF6' },
-  { title: 'Manu Moreno',          type: 'Plataforma educativa',url: 'https://manumoreno.mx',             desc: 'Plataforma de cursos del compositor ganador del Latin Grammy Manu Moreno.', tags: ['React', 'Vite', 'Supabase'],  color: '#22D3EE' },
+  { title: 'Loyal Transportation', type: 'Landing Page',       url: 'https://loyal-transportation.com', desc: 'Sitio dark cinematic para transporte ejecutivo de lujo en CDMX.', tags: ['React', 'Cloudflare Workers'], color: '#9B7BFF' },
+  { title: 'Manu Moreno',          type: 'Plataforma educativa',url: 'https://manumoreno.mx',             desc: 'Plataforma de cursos del compositor ganador del Latin Grammy Manu Moreno.', tags: ['React', 'Vite', 'Supabase'],  color: '#4FD8E8' },
   { title: 'Orden Seguridad Privada', type: 'Sitio corporativo', url: null,                              desc: 'Sitio corporativo para empresa de seguridad privada. Entrega en 7 días.', tags: ['React', 'Vite', 'shadcn/ui'],  color: '#F59E0B' },
 ]
 
@@ -301,7 +301,7 @@ function ServiceCard({ s, i }) {
   return (
     <div ref={ref} className={`reveal glass-card p-7 reveal-d${(i % 2) + 1}`}>
       <div className="w-11 h-11 rounded-2xl flex items-center justify-center mb-5"
-        style={{ background: 'rgba(139,92,246,0.1)', color: '#8B5CF6' }}>
+        style={{ background: 'rgba(155,123,255,0.1)', color: '#9B7BFF' }}>
         {s.icon}
       </div>
       <h3 className="text-text-primary font-semibold text-lg mb-2">{s.title}</h3>
@@ -326,7 +326,7 @@ function ProjectCard({ p, i }) {
         )}
       </div>
       <div className="h-28 rounded-xl flex items-center justify-center overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${p.color}0D 0%, rgba(8,8,16,0.8) 100%)`, border: `0.5px dashed ${p.color}30` }}>
+        style={{ background: `linear-gradient(135deg, ${p.color}0D 0%, rgba(7,9,14,0.8) 100%)`, border: `0.5px dashed ${p.color}30` }}>
         <span className="font-mono text-xs" style={{ color: p.color + '60' }}>{p.title}</span>
       </div>
       <div>
@@ -356,7 +356,7 @@ export default function DigitalPage() {
       <section className="relative overflow-hidden py-28 md:py-36">
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 70% 60% at 80% 50%, rgba(139,92,246,0.09) 0%, transparent 60%)' }} />
+          style={{ background: 'radial-gradient(ellipse 70% 60% at 80% 50%, rgba(155,123,255,0.09) 0%, transparent 60%)' }} />
         <div className="relative max-w-7xl mx-auto px-6">
           <div ref={heroRef} className="reveal max-w-3xl">
             <div className="badge mb-6">
@@ -364,7 +364,7 @@ export default function DigitalPage() {
               02 · Web & Automatización con IA
             </div>
             <h1 style={{
-              fontFamily: "'Bebas Neue', Impact, sans-serif",
+              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
               fontSize: 'clamp(56px, 9vw, 110px)',
               lineHeight: 0.92, color: 'white',
             }}>
@@ -389,7 +389,7 @@ export default function DigitalPage() {
       <section className="max-w-7xl mx-auto px-6 py-24">
         <div ref={autoRef} className="reveal mb-14">
           <p className="section-label mb-3">Servicios</p>
-          <h2 style={{ fontFamily: "'Bebas Neue',Impact,sans-serif", fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white' }}>
+          <h2 style={{ fontFamily: "'Barlow Condensed',Impact,sans-serif", fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white' }}>
             De la idea al <span className="text-grad">sistema funcionando</span>
           </h2>
         </div>
@@ -399,11 +399,11 @@ export default function DigitalPage() {
       </section>
 
       {/* ── AUTOMATIZACIONES ── */}
-      <section id="automatizaciones" style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section id="automatizaciones" style={{ borderTop: '0.5px solid #1E2730' }}>
         <div className="max-w-7xl mx-auto px-6 py-24">
           <div ref={projRef} className="reveal text-center mb-14">
             <p className="section-label mb-3">Casos de uso reales</p>
-            <h2 style={{ fontFamily: "'Bebas Neue',Impact,sans-serif", fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white' }}>
+            <h2 style={{ fontFamily: "'Barlow Condensed',Impact,sans-serif", fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white' }}>
               Automatizaciones que <span className="text-grad">ya funcionan</span>
             </h2>
             <p className="text-text-muted mt-4 max-w-lg mx-auto text-sm leading-relaxed">
@@ -417,11 +417,11 @@ export default function DigitalPage() {
       </section>
 
       {/* ── PROYECTOS ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div className="max-w-7xl mx-auto px-6 py-24">
           <div ref={stackRef} className="reveal mb-14">
             <p className="section-label mb-3">Portfolio</p>
-            <h2 style={{ fontFamily: "'Bebas Neue',Impact,sans-serif", fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white' }}>
+            <h2 style={{ fontFamily: "'Barlow Condensed',Impact,sans-serif", fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white' }}>
               Proyectos <span className="text-grad">entregados</span>
             </h2>
           </div>
@@ -432,7 +432,7 @@ export default function DigitalPage() {
       </section>
 
       {/* ── STACK ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div className="max-w-7xl mx-auto px-6 py-20">
           <p className="section-label mb-8 text-center">Stack tecnológico</p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -442,10 +442,10 @@ export default function DigitalPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div ref={ctaRef} className="reveal max-w-7xl mx-auto px-6 py-24 text-center">
           <h2 className="text-white mb-6" style={{
-            fontFamily: "'Bebas Neue',Impact,sans-serif",
+            fontFamily: "'Barlow Condensed',Impact,sans-serif",
             fontSize: 'clamp(36px,6vw,72px)', lineHeight: 0.95
           }}>
             ¿Tu negocio necesita <span className="text-grad">presencia digital</span>?

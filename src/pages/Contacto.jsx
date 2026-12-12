@@ -33,7 +33,7 @@ export default function ContactoPage() {
         <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(139,92,246,0.1) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(155,123,255,0.1) 0%, transparent 70%)' }}
         />
         <div className="relative max-w-7xl mx-auto px-6 text-center">
           <div className="badge animate-fade-up mb-6 mx-auto">
@@ -43,7 +43,7 @@ export default function ContactoPage() {
           <h1
             className="text-white animate-fade-up-d1"
             style={{
-              fontFamily: "'Bebas Neue', Impact, sans-serif",
+              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
               fontSize: 'clamp(56px, 9vw, 110px)',
               lineHeight: 0.92,
             }}
@@ -73,7 +73,7 @@ export default function ContactoPage() {
                   className="glass-card p-4 flex items-center gap-4 group"
                 >
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'rgba(34,211,238,0.1)', color: '#22D3EE' }}>
+                    style={{ background: 'rgba(79,216,232,0.1)', color: '#4FD8E8' }}>
                     <MessageCircle size={18} />
                   </div>
                   <div>
@@ -88,7 +88,7 @@ export default function ContactoPage() {
                   className="glass-card p-4 flex items-center gap-4 group"
                 >
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: 'rgba(139,92,246,0.1)', color: '#8B5CF6' }}>
+                    style={{ background: 'rgba(155,123,255,0.1)', color: '#9B7BFF' }}>
                     <Mail size={18} />
                   </div>
                   <div>
@@ -117,7 +117,7 @@ export default function ContactoPage() {
             {sent ? (
               <div
                 className="rounded-2xl p-10 text-center"
-                style={{ background: 'rgba(139,92,246,0.06)', border: '0.5px solid rgba(139,92,246,0.2)' }}
+                style={{ background: 'rgba(155,123,255,0.06)', border: '0.5px solid rgba(155,123,255,0.2)' }}
               >
                 <div className="text-4xl mb-4">✓</div>
                 <h3 className="text-text-primary font-semibold text-xl mb-2">¡Mensaje enviado!</h3>
@@ -132,9 +132,9 @@ export default function ContactoPage() {
                     value={form.nombre} onChange={handleChange}
                     placeholder="Tu nombre"
                     className="w-full bg-transparent rounded-xl px-4 py-3 text-text-primary text-sm placeholder:text-text-faint outline-none transition-all"
-                    style={{ border: '0.5px solid #252340' }}
-                    onFocus={e => e.target.style.borderColor = '#8B5CF6'}
-                    onBlur={e => e.target.style.borderColor = '#252340'}
+                    style={{ border: '0.5px solid #26303F' }}
+                    onFocus={e => e.target.style.borderColor = '#9B7BFF'}
+                    onBlur={e => e.target.style.borderColor = '#26303F'}
                   />
                 </div>
 
@@ -145,9 +145,9 @@ export default function ContactoPage() {
                     value={form.email} onChange={handleChange}
                     placeholder="tu@email.com"
                     className="w-full bg-transparent rounded-xl px-4 py-3 text-text-primary text-sm placeholder:text-text-faint outline-none transition-all"
-                    style={{ border: '0.5px solid #252340' }}
-                    onFocus={e => e.target.style.borderColor = '#8B5CF6'}
-                    onBlur={e => e.target.style.borderColor = '#252340'}
+                    style={{ border: '0.5px solid #26303F' }}
+                    onFocus={e => e.target.style.borderColor = '#9B7BFF'}
+                    onBlur={e => e.target.style.borderColor = '#26303F'}
                   />
                 </div>
 
@@ -157,7 +157,7 @@ export default function ContactoPage() {
                     id="servicio" name="servicio" required
                     value={form.servicio} onChange={handleChange}
                     className="w-full bg-surface rounded-xl px-4 py-3 text-text-primary text-sm outline-none appearance-none transition-all"
-                    style={{ border: '0.5px solid #252340' }}
+                    style={{ border: '0.5px solid #26303F' }}
                   >
                     <option value="" disabled>Selecciona un servicio</option>
                     {serviceOptions.map(o => <option key={o} value={o}>{o}</option>)}
@@ -171,9 +171,9 @@ export default function ContactoPage() {
                     value={form.mensaje} onChange={handleChange}
                     placeholder="¿Qué proyecto tienes en mente? Mientras más detalles, mejor."
                     className="w-full bg-transparent rounded-xl px-4 py-3 text-text-primary text-sm placeholder:text-text-faint outline-none transition-all resize-none"
-                    style={{ border: '0.5px solid #252340' }}
-                    onFocus={e => e.target.style.borderColor = '#8B5CF6'}
-                    onBlur={e => e.target.style.borderColor = '#252340'}
+                    style={{ border: '0.5px solid #26303F' }}
+                    onFocus={e => e.target.style.borderColor = '#9B7BFF'}
+                    onBlur={e => e.target.style.borderColor = '#26303F'}
                   />
                 </div>
 

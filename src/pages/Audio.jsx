@@ -17,7 +17,7 @@ function useReveal() {
 }
 
 // Waveform CSS pura
-function Waveform({ bars = 28, color = '#22D3EE' }) {
+function Waveform({ bars = 28, color = '#4FD8E8' }) {
   return (
     <div className="flex items-center gap-[3px]" aria-hidden style={{ height: 56 }}>
       {Array.from({ length: bars }).map((_, i) => (
@@ -38,7 +38,7 @@ function StatCard({ value, label, delay }) {
   return (
     <div ref={ref} className={`reveal text-center ${delay ?? ''}`}>
       <div className="text-grad-cyan font-mono mb-1"
-        style={{ fontFamily: "'Bebas Neue',Impact,sans-serif", fontSize: 'clamp(44px,6vw,80px)', lineHeight: 1 }}>
+        style={{ fontFamily: "'Barlow Condensed',Impact,sans-serif", fontSize: 'clamp(44px,6vw,80px)', lineHeight: 1 }}>
         {value}
       </div>
       <div className="text-text-muted text-xs uppercase tracking-widest font-mono">{label}</div>
@@ -52,14 +52,14 @@ function ServiceCard({ s, delay }) {
   return (
     <div ref={ref} className={`reveal glass-card p-8 ${delay ?? ''}`}>
       <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6"
-        style={{ background: 'rgba(34,211,238,0.1)', color: '#22D3EE' }}>
+        style={{ background: 'rgba(79,216,232,0.1)', color: '#4FD8E8' }}>
         {s.icon}
       </div>
       <h3 className="text-text-primary font-semibold text-xl mb-3">{s.title}</h3>
       <p className="text-text-muted text-sm leading-relaxed mb-5">{s.desc}</p>
       <div className="flex flex-wrap gap-2">
         {s.tags.map(t => (
-          <span key={t} className="badge text-xs" style={{ background: 'rgba(34,211,238,0.08)', color: '#22D3EE' }}>{t}</span>
+          <span key={t} className="badge text-xs" style={{ background: 'rgba(79,216,232,0.08)', color: '#4FD8E8' }}>{t}</span>
         ))}
       </div>
     </div>
@@ -72,12 +72,12 @@ function TimelineItem({ t, i }) {
   return (
     <div ref={ref} className="reveal relative mb-10 last:mb-0" style={{ transitionDelay: `${i * 0.08}s` }}>
       <div className="absolute -left-[29px] w-4 h-4 rounded-full border-2 flex items-center justify-center"
-        style={{ borderColor: '#22D3EE', background: '#080810', top: 6 }}>
-        <span className="w-2 h-2 rounded-full" style={{ background: '#22D3EE' }} />
+        style={{ borderColor: '#4FD8E8', background: '#07090E', top: 6 }}>
+        <span className="w-2 h-2 rounded-full" style={{ background: '#4FD8E8' }} />
       </div>
       <div className="glass-card p-6">
         <div className="flex flex-wrap items-center gap-2 mb-2">
-          <span className="font-mono text-sm font-bold" style={{ color: '#22D3EE' }}>{t.year}</span>
+          <span className="font-mono text-sm font-bold" style={{ color: '#4FD8E8' }}>{t.year}</span>
           <span className="text-text-faint">·</span>
           <h3 className="text-text-primary font-semibold">{t.title}</h3>
         </div>
@@ -94,9 +94,9 @@ function NetworkCard({ name, label, i }) {
     <div ref={ref} className="reveal flex flex-col items-center gap-2 group"
       style={{ transitionDelay: `${i * 0.05}s` }}>
       <div className="w-full aspect-video rounded-xl flex items-center justify-center transition-all duration-300"
-        style={{ background: 'rgba(255,255,255,0.03)', border: '0.5px solid #1A1830' }}
-        onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(34,211,238,0.3)'; e.currentTarget.style.background = 'rgba(34,211,238,0.04)' }}
-        onMouseLeave={e => { e.currentTarget.style.borderColor = '#1A1830'; e.currentTarget.style.background = 'rgba(255,255,255,0.03)' }}
+        style={{ background: 'rgba(255,255,255,0.03)', border: '0.5px solid #1E2730' }}
+        onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(79,216,232,0.3)'; e.currentTarget.style.background = 'rgba(79,216,232,0.04)' }}
+        onMouseLeave={e => { e.currentTarget.style.borderColor = '#1E2730'; e.currentTarget.style.background = 'rgba(255,255,255,0.03)' }}
       >
         <span className="font-mono font-bold text-text-faint group-hover:text-text-muted transition-colors text-center leading-tight px-1"
           style={{ fontSize: 'clamp(9px, 1.4vw, 14px)', letterSpacing: '0.05em' }}>
@@ -148,13 +148,13 @@ export default function AudioPage() {
       {/* ── HERO ── */}
       <section className="relative min-h-[88vh] flex flex-col justify-center overflow-hidden">
         <div className="absolute inset-0" style={{
-          background: 'radial-gradient(ellipse 80% 70% at 10% 50%, rgba(34,211,238,0.07) 0%, transparent 55%), #080810'
+          background: 'radial-gradient(ellipse 80% 70% at 10% 50%, rgba(79,216,232,0.07) 0%, transparent 55%), #07090E'
         }} />
         <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
         {/* Waveform de fondo */}
         <div className="absolute right-10 top-1/2 -translate-y-1/2 opacity-15 pointer-events-none hidden lg:block">
-          <Waveform bars={38} color="#22D3EE" />
+          <Waveform bars={38} color="#4FD8E8" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-6 py-20 w-full">
@@ -164,7 +164,7 @@ export default function AudioPage() {
               01 · Audio & Doblaje
             </div>
             <h1 style={{
-              fontFamily: "'Bebas Neue', Impact, sans-serif",
+              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
               fontSize: 'clamp(60px, 10vw, 118px)',
               lineHeight: 0.9, color: 'white',
             }}>
@@ -177,11 +177,11 @@ export default function AudioPage() {
             </p>
             <div className="flex flex-wrap gap-3 mt-9">
               <a href="https://wa.me/5215500000000" target="_blank" rel="noreferrer"
-                className="btn-primary" style={{ background: '#22D3EE', color: '#080810' }}>
+                className="btn-primary" style={{ background: '#4FD8E8', color: '#07090E' }}>
                 Cotizar proyecto <ArrowRight size={16} />
               </a>
               <Link to="/contacto" className="btn-secondary"
-                style={{ color: '#22D3EE', borderColor: 'rgba(34,211,238,0.35)' }}>
+                style={{ color: '#4FD8E8', borderColor: 'rgba(79,216,232,0.35)' }}>
                 Más información
               </Link>
             </div>
@@ -190,7 +190,7 @@ export default function AudioPage() {
       </section>
 
       {/* ── STATS ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830', borderBottom: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730', borderBottom: '0.5px solid #1E2730' }}>
         <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-2 md:grid-cols-4 gap-10">
           <StatCard value="13+" label="Años de experiencia" delay="reveal-d1" />
           <StatCard value="500+" label="Proyectos de doblaje" delay="reveal-d2" />
@@ -205,7 +205,7 @@ export default function AudioPage() {
           <div ref={netRef} className="reveal text-center mb-14">
             <p className="section-label mb-3">Plataformas & redes</p>
             <h2 style={{
-              fontFamily: "'Bebas Neue', Impact, sans-serif",
+              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
               fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white'
             }}>
               He trabajado proyectos para
@@ -229,7 +229,7 @@ export default function AudioPage() {
         <div ref={servRef} className="reveal mb-14">
           <p className="section-label mb-3">Servicios</p>
           <h2 style={{
-            fontFamily: "'Bebas Neue', Impact, sans-serif",
+            fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
             fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white'
           }}>
             Qué puedo hacer <span className="text-grad-cyan">por tu proyecto</span>
@@ -243,18 +243,18 @@ export default function AudioPage() {
       </section>
 
       {/* ── TIMELINE ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div className="max-w-4xl mx-auto px-6 py-24">
           <div ref={tlRef} className="reveal text-center mb-14">
             <p className="section-label mb-3">Trayectoria</p>
             <h2 style={{
-              fontFamily: "'Bebas Neue', Impact, sans-serif",
+              fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
               fontSize: 'clamp(32px,4.5vw,56px)', lineHeight: 1, color: 'white'
             }}>
               De la cabina al <span className="text-grad-cyan">mundo digital</span>
             </h2>
           </div>
-          <div className="relative pl-8 border-l" style={{ borderColor: '#252340' }}>
+          <div className="relative pl-8 border-l" style={{ borderColor: '#26303F' }}>
             {timeline.map((t, i) => (
               <TimelineItem key={i} t={t} i={i} />
             ))}
@@ -263,15 +263,15 @@ export default function AudioPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section style={{ borderTop: '0.5px solid #1A1830' }}>
+      <section style={{ borderTop: '0.5px solid #1E2730' }}>
         <div ref={ctaRef} className="reveal max-w-7xl mx-auto px-6 py-28 text-center">
           <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-xl"
-            style={{ background: 'rgba(34,211,238,0.06)', border: '0.5px solid rgba(34,211,238,0.2)' }}>
-            <CheckCircle2 size={14} style={{ color: '#22D3EE' }} />
-            <span className="text-sm" style={{ color: '#22D3EE' }}>Disponible para proyectos</span>
+            style={{ background: 'rgba(79,216,232,0.06)', border: '0.5px solid rgba(79,216,232,0.2)' }}>
+            <CheckCircle2 size={14} style={{ color: '#4FD8E8' }} />
+            <span className="text-sm" style={{ color: '#4FD8E8' }}>Disponible para proyectos</span>
           </div>
           <h2 className="text-white mb-6" style={{
-            fontFamily: "'Bebas Neue', Impact, sans-serif",
+            fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif",
             fontSize: 'clamp(40px,6vw,80px)', lineHeight: 0.95
           }}>
             ¿Tienes un proyecto de <span className="text-grad-cyan">audio</span>?
@@ -281,7 +281,7 @@ export default function AudioPage() {
           </p>
           <a href="https://wa.me/5215500000000" target="_blank" rel="noreferrer"
             className="btn-primary text-lg px-8 py-4"
-            style={{ background: '#22D3EE', color: '#080810' }}>
+            style={{ background: '#4FD8E8', color: '#07090E' }}>
             Hablemos por WhatsApp <ArrowRight size={18} />
           </a>
         </div>
